@@ -3,8 +3,8 @@
 ## Group T0xG0y
 | Name             | Number    | E-Mail             |
 | ---------------- | --------- | ------------------ |
-| John Doe         | 201901010 | ...                |
-| Jane Doe         | 201901011 | ...                |
+| José Veiga       | 202108753 | up202108753@up.pt  |
+| Pedro Marcelino  | 202108754 | up202108754@up.pt  |
 
 ----
 
