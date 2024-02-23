@@ -22,7 +22,12 @@ export class MyInterface extends CGFinterface {
 
         //Slider element in GUI
         this.gui.add(this.scene, 'scaleFactor', 0.1, 5).name('Scale Factor');
-
+        
+        this.gui.add(this.scene, 'displayDiamond').name('Disp. Diamond');
+        this.gui.add(this.scene, 'displayTriangle').name('Disp. Triangle');
+        this.gui.add(this.scene, 'displayParallelogram').name('Disp. Parallel');
+        this.gui.add(this.scene, 'displayTriangleSmall').name('Disp. S Triangle');
+        this.gui.add(this.scene, 'displayTriangleBig').name('Disp. B Triangle');
         return true;
     }
 }
