@@ -8,3 +8,7 @@
 
 ![Tangram](screenshots/22.png)
 ![Screenshot 1](screenshots/CG-t02g09-tp2-1.png)
+
+- In exercise 2, we added the first tridimensional object to the scene, a cube. Its vertices and indices implementation were standard procedure: building triangles until the cube is formed. Then, we applied some geometric transformations to the cube and tangram to arrive at the final scene, as shown in the following screenshot.
+
+![Screenshot 2](screenshots/CG-t02g09-tp2-2.png)
