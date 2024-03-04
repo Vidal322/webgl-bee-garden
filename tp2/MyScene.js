@@ -52,10 +52,10 @@ export class MyScene extends CGFscene {
     this.displayParallelogram = false;
     this.displayTriangleSmall = false;
     this.displayTriangleBig = false;
-    this.displayTangram = true;
-    this.displayUnitCube = true;
+    this.displayTangram = false;
+    this.displayUnitCube = false;
     this.displayQuad = false;
-    this.displayUnitCubeQuad = false;
+    this.displayUnitCubeQuad = true;
 
   }
   initLights() {
@@ -144,14 +144,13 @@ export class MyScene extends CGFscene {
     }
 
     if (this.displayQuad) {
-      this.pushMatrix();
-      this.translate(-0.5, -0.5, 0);
       this.quad.display();
-      this.popMatrix();
     }
 
     if (this.displayUnitCubeQuad) {
+      this.pushMatrix();
       this.unitCubeQuad.display();
+      this.popMatrix();
     }
 
     // ---- END Primitive drawing section
