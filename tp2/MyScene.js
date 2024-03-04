@@ -52,10 +52,10 @@ export class MyScene extends CGFscene {
     this.displayParallelogram = false;
     this.displayTriangleSmall = false;
     this.displayTriangleBig = false;
-    this.displayTangram = false;
-    this.displayUnitCube = false;
+    this.displayTangram = true;
+    this.displayUnitCube = true;
     this.displayQuad = false;
-    this.displayUnitCubeQuad = true;
+    this.displayUnitCubeQuad = false;
 
   }
   initLights() {
@@ -104,8 +104,6 @@ export class MyScene extends CGFscene {
 
     
     this.multMatrix(sca);
-    this.rotate(-Math.PI / 2, 1, 0, 0);
-    this.translate(0.5, 0.5, 0);
 
     // ---- BEGIN Primitive drawing section
     if (this.displayDiamond) {
@@ -129,23 +127,21 @@ export class MyScene extends CGFscene {
     }
 
     if (this.displayTangram) {
+      this.pushMatrix();
+      this.rotate(-Math.PI / 2, 1, 0, 0);
+      this.translate(5, -6, 0.1);
       this.tangram.display();
+      this.popMatrix();
     }
 
     if (this.displayUnitCube) {
       this.pushMatrix();
-      this.translate(0, 0, -0.5);
+      this.rotate(-Math.PI / 2, 1, 0, 0);
+      this.scale(10, 10, 2);
+      this.translate(0.5, -0.5, -0.5);
       this.unitCube.display();
       this.popMatrix();
     }
-
-    if (this.displayTangram && this.displayUnitCube) {
-      this.pushMatrix();
-      this.rotate(-Math.PI / 2, 1, 0, 0);
-      this.translate(0.5, 0.5, 0);
-      this.popMatrix();
-    }
-
 
     if (this.displayQuad) {
       this.pushMatrix();

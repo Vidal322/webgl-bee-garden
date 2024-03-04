@@ -9,10 +9,6 @@
 ![Tangram](screenshots/22.png)
 ![Screenshot 1](screenshots/CG-t02g09-tp2-1.png)
 
-- In exercise 2, we added the first tridimensional object to the scene, a cube. Its vertices and indices implementation were standard procedure: building triangles until the cube is formed. Then, we applied some geometric transformations to the cube and tangram to arrive at the final scene, as shown in the following screenshot.
+- In exercise 2, we added the first tridimensional object to the scene, a cube. Its vertices and indices implementation were standard procedure: building triangles until the cube is formed. Then, we applied some geometric transformations to the cube and tangram to arrive at the final scene, which displays the tangram lying on the XZ plane and the cube below it acting as a base, as shown in the following screenshot.
 
 ![Screenshot 2](screenshots/CG-t02g09-tp2-2.png)
-
-- In exercise 3, we recreated the unit cube by first creating a square MyQuad and applying the geometric transformations so that it would display 6 times in the scene, forming a cube. Due to those transformations (especifically rotations), comparing with the previous cube, some faces are brighter and others darker, as shown in the following screenshot.
-
-![Screenshot 3](screenshots/CG-t02g09-tp2-3.png)
