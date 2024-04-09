@@ -1,14 +1,18 @@
 import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFshader, CGFtexture } from "../lib/CGF.js";
 import { MyPlane } from "./MyPlane.js";
+import { MyPetal } from "./MyPetal.js";
+import { MyReceptacle } from "./MyReceptacle.js";
 
 /**
  * MyScene
  * @constructor
  */
 export class MyScene extends CGFscene {
+
   constructor() {
     super();
   }
+
   init(application) {
     super.init(application);
     
@@ -26,25 +30,31 @@ export class MyScene extends CGFscene {
     //Initialize scene objects
     this.axis = new CGFaxis(this);
     this.plane = new MyPlane(this,30);
+    this.petal = new MyPetal(this);
+    this.receptacle = new MyReceptacle(this);
 
     //Objects connected to MyInterface
     this.displayAxis = true;
     this.scaleFactor = 1;
+    this.displayPetal = false;
+    this.displayReceptacle = true;
 
     this.enableTextures(true);
 
-this.texture = new CGFtexture(this, "images/terrain.jpg");
-this.appearance = new CGFappearance(this);
-this.appearance.setTexture(this.texture);
-this.appearance.setTextureWrap('REPEAT', 'REPEAT');
+  this.texture = new CGFtexture(this, "images/terrain.jpg");
+  this.appearance = new CGFappearance(this);
+  this.appearance.setTexture(this.texture);
+  this.appearance.setTextureWrap('REPEAT', 'REPEAT');
 
   }
+
   initLights() {
     this.lights[0].setPosition(15, 0, 5, 1);
     this.lights[0].setDiffuse(1.0, 1.0, 1.0, 1.0);
     this.lights[0].enable();
     this.lights[0].update();
   }
+
   initCameras() {
     this.camera = new CGFcamera(
       1.0,
@@ -54,12 +64,14 @@ this.appearance.setTextureWrap('REPEAT', 'REPEAT');
       vec3.fromValues(0, 0, 0)
     );
   }
+
   setDefaultAppearance() {
     this.setAmbient(0.2, 0.4, 0.8, 1.0);
     this.setDiffuse(0.2, 0.4, 0.8, 1.0);
     this.setSpecular(0.2, 0.4, 0.8, 1.0);
     this.setShininess(10.0);
   }
+
   display() {
     // ---- BEGIN Background, camera and axis setup
     // Clear image and depth buffer everytime we update the scene
@@ -83,6 +95,14 @@ this.appearance.setTextureWrap('REPEAT', 'REPEAT');
     this.rotate(-Math.PI/2.0,1,0,0);
     this.plane.display();
     this.popMatrix();
+
+    if (this.displayPetal == true) {
+      this.petal.display();
+    }
+
+    if (this.displayReceptacle == true) {
+      this.receptacle.display();
+    }
 
     // ---- END Primitive drawing section
   }
