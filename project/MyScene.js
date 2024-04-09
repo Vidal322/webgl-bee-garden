@@ -1,5 +1,7 @@
 import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFshader, CGFtexture } from "../lib/CGF.js";
 import { MyPlane } from "./MyPlane.js";
+import { MySphere} from './MySphere.js';
+
 
 /**
  * MyScene
@@ -26,10 +28,13 @@ export class MyScene extends CGFscene {
     //Initialize scene objects
     this.axis = new CGFaxis(this);
     this.plane = new MyPlane(this,30);
+    this.sphere = new MySphere(this, 16, 8);
 
     //Objects connected to MyInterface
     this.displayAxis = true;
     this.scaleFactor = 1;
+    this.displaySphere = true;
+    this.displayNormals = true;
 
     this.enableTextures(true);
 
@@ -42,6 +47,7 @@ this.appearance.setTextureWrap('REPEAT', 'REPEAT');
   initLights() {
     this.lights[0].setPosition(15, 0, 5, 1);
     this.lights[0].setDiffuse(1.0, 1.0, 1.0, 1.0);
+    this.lights[0].setAmbient(1,1,1,1);
     this.lights[0].enable();
     this.lights[0].update();
   }
@@ -73,8 +79,9 @@ this.appearance.setTextureWrap('REPEAT', 'REPEAT');
 
     // Draw axis
     if (this.displayAxis) this.axis.display();
-
-    // ---- BEGIN Primitive drawing section
+// ---- BEGIN Primitive drawing section    
+    
+    if (this.displaySphere) this.sphere.display();
 
     this.pushMatrix();
     this.appearance.apply();
@@ -85,5 +92,10 @@ this.appearance.setTextureWrap('REPEAT', 'REPEAT');
     this.popMatrix();
 
     // ---- END Primitive drawing section
+    if (this.displayNormals)
+      this.sphere.enableNormalViz();
+    else
+      this.sphere.disableNormalViz();
   }
+
 }
