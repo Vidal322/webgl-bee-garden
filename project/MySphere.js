@@ -7,12 +7,14 @@ import {CGFappearance} from '../lib/CGF.js';
  */
 export class MySphere extends CGFobject {
 
-	constructor(scene, slices, stacks) {
+	constructor(scene, slices, stacks, radius, texture, inverted = false) {
 		super(scene);
         this.slices = slices;
         this.stacks = stacks;
+        this.radius = radius;
+        this.texture = texture;
+        this.inverted = inverted;
 		this.initBuffers();
-        this.initMaterials();
         this.initNormalVizBuffers();
 
 	}
@@ -35,9 +37,9 @@ export class MySphere extends CGFobject {
         //vertices, normals and texCoords
         for (var i = 0; i <= 2 * this.stacks; i++) {
             for (var j = 0; j <= this.slices; j++) {
-                var x = Math.sin(phi) * Math.cos(theta);
-                var y = Math.cos(phi);
-                var z = Math.sin(phi) * Math.sin(theta);
+                var x = this.radius * Math.sin(phi) * Math.cos(theta);
+                var y = this.radius * Math.cos(phi);
+                var z = this.radius * Math.sin(phi) * Math.sin(theta);
     
                 var normalX = Math.sin(phi) * Math.cos(theta);
                 var normalY = Math.cos(phi);
@@ -45,6 +47,7 @@ export class MySphere extends CGFobject {
     
                 // Normalize the normal vector
                 var length = Math.sqrt(normalX * normalX + normalY * normalY + normalZ * normalZ);
+                if (this.inverted) length *= -1;
                 normalX /= length;
                 normalY /= length;
                 normalZ /= length;
@@ -67,8 +70,14 @@ export class MySphere extends CGFobject {
         //indices
         for (var i = 0; i < 2 * this.stacks; i++) {
             for (var j = 0; j < this.slices; j++) {
-                this.indices.push(ind + this.slices + 1, ind + 1, ind + this.slices + 2);
-                this.indices.push(ind, ind + 1, ind + this.slices + 1);
+                if (this.inverted) {
+                    this.indices.push(ind + 1, ind + this.slices + 1, ind + this.slices + 2);
+                    this.indices.push(ind + 1, ind, ind + this.slices + 1);
+                }
+                else {
+                    this.indices.push(ind + this.slices + 1, ind + 1, ind + this.slices + 2);
+                    this.indices.push(ind, ind + 1, ind + this.slices + 1);
+                }
                 ind++;
             }
             ind++;
@@ -82,19 +91,8 @@ export class MySphere extends CGFobject {
     }
         
 
-    initMaterials() {
-        this.material = new CGFappearance(this.scene);
-        //this.material.setAmbient(0.1, 0.1, 0.1, 1);
-        this.material.setAmbient(0.8, 0.8, 0.8, 1);
-        this.material.setDiffuse(0.9, 0.9, 0.9, 1);
-        this.material.setSpecular(0.1, 0.1, 0.1, 1);
-        this.material.setShininess(10.0);
-        this.material.loadTexture('images/earth.jpg');
-        this.material.setTextureWrap('REPEAT', 'REPEAT');
-    }
-
     display() {
-        this.material.apply();
+        this.texture.apply();
         super.display();
 
     }
