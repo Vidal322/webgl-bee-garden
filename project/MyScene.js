@@ -1,6 +1,7 @@
 import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFshader, CGFtexture } from "../lib/CGF.js";
 import { MyPlane } from "./MyPlane.js";
 import { MySphere} from './MySphere.js';
+import { MyPanorama } from "./MyPanorama.js";
 
 
 /**
@@ -25,23 +26,43 @@ export class MyScene extends CGFscene {
     this.gl.enable(this.gl.CULL_FACE);
     this.gl.depthFunc(this.gl.LEQUAL);
 
+    this.enableTextures(true);
+
+    this.texture = new CGFtexture(this, "images/terrain.jpg");
+    this.appearance = new CGFappearance(this);
+    this.appearance.setTexture(this.texture);
+    this.appearance.setTextureWrap('REPEAT', 'REPEAT');
+    
+    this.earthTexture = new CGFappearance(this);
+    this.earthTexture.setAmbient(0.8, 0.8, 0.8, 1);
+    this.earthTexture.setDiffuse(0.9, 0.9, 0.9, 1);
+    this.earthTexture.setSpecular(0.1, 0.1, 0.1, 1);
+    this.earthTexture.setShininess(10.0);
+    this.earthTexture.loadTexture('images/earth.jpg');
+    this.earthTexture.setTextureWrap('REPEAT', 'REPEAT');
+
+    this.panoramaTexture = new CGFappearance(this);
+    this.panoramaTexture.setAmbient(0.8, 0.8, 0.8, 1);
+    this.panoramaTexture.setDiffuse(0.9, 0.9, 0.9, 1);
+    this.panoramaTexture.setSpecular(0.1, 0.1, 0.1, 1);
+    this.panoramaTexture.setShininess(10.0);
+    this.panoramaTexture.loadTexture('images/panorama.jpg');
+    this.panoramaTexture.setTextureWrap('REPEAT', 'REPEAT');
+    
+    
     //Initialize scene objects
     this.axis = new CGFaxis(this);
     this.plane = new MyPlane(this,30);
-    this.sphere = new MySphere(this, 16, 8);
+    this.sphere = new MySphere(this, 16, 8, 10, this.earthTexture, false);
+    this.panorama = new MyPanorama(this, 16, 16, 200, this.panoramaTexture);
 
     //Objects connected to MyInterface
     this.displayAxis = true;
     this.scaleFactor = 1;
+    this.displayPlane = false;
     this.displaySphere = true;
-    this.displayNormals = true;
-
-    this.enableTextures(true);
-
-this.texture = new CGFtexture(this, "images/terrain.jpg");
-this.appearance = new CGFappearance(this);
-this.appearance.setTexture(this.texture);
-this.appearance.setTextureWrap('REPEAT', 'REPEAT');
+    this.displayPanorama = false;
+    this.displayNormals = false;
 
   }
   initLights() {
@@ -83,13 +104,22 @@ this.appearance.setTextureWrap('REPEAT', 'REPEAT');
     
     if (this.displaySphere) this.sphere.display();
 
-    this.pushMatrix();
-    this.appearance.apply();
-    this.translate(0,-100,0);
-    this.scale(400,400,400);
-    this.rotate(-Math.PI/2.0,1,0,0);
-    this.plane.display();
-    this.popMatrix();
+    if (this.displayPlane) {
+      this.pushMatrix();
+      this.appearance.apply();
+      this.translate(0,-100,0);
+      this.scale(400,400,400);
+      this.rotate(-Math.PI/2.0,1,0,0);
+      this.plane.display();
+      this.popMatrix();
+    }
+
+    if (this.displayPanorama) {
+      this.pushMatrix();
+      this.translate(this.camera.position[0], this.camera.position[1], this.camera.position[2]);
+      this.panorama.display();
+      this.popMatrix();
+    }
 
     // ---- END Primitive drawing section
     if (this.displayNormals)
