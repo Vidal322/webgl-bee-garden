@@ -2,7 +2,7 @@ import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFshader, CGFtexture } fr
 import { MyPlane } from "./MyPlane.js";
 import { MySphere} from './MySphere.js';
 import { MyPanorama } from "./MyPanorama.js";
-
+import { MyRock } from "./MyRock.js";
 
 /**
  * MyScene
@@ -48,6 +48,14 @@ export class MyScene extends CGFscene {
     this.panoramaTexture.setShininess(10.0);
     this.panoramaTexture.loadTexture('images/panorama.jpg');
     this.panoramaTexture.setTextureWrap('REPEAT', 'REPEAT');
+
+    this.rockTexture = new CGFappearance(this);
+    this.rockTexture.setAmbient(0.8, 0.8, 0.8, 1);
+    this.rockTexture.setDiffuse(0.9, 0.9, 0.9, 1);
+    this.rockTexture.setSpecular(0.1, 0.1, 0.1, 1);
+    this.rockTexture.setShininess(10.0);
+    this.rockTexture.loadTexture('images/rock.jpeg');
+    this.rockTexture.setTextureWrap('REPEAT', 'REPEAT');
     
     
     //Initialize scene objects
@@ -55,13 +63,17 @@ export class MyScene extends CGFscene {
     this.plane = new MyPlane(this,30);
     this.sphere = new MySphere(this, 16, 8, 10, this.earthTexture, false);
     this.panorama = new MyPanorama(this, 16, 16, 200, this.panoramaTexture);
+    this.rock = new MyRock(this, 16, 8, 3, this.rockTexture);
 
     //Objects connected to MyInterface
     this.displayAxis = true;
     this.scaleFactor = 1;
+
     this.displayPlane = false;
-    this.displaySphere = true;
+    this.displaySphere = false;
     this.displayPanorama = false;
+    this.displayRock = true;
+
     this.displayNormals = false;
 
   }
@@ -121,11 +133,15 @@ export class MyScene extends CGFscene {
       this.popMatrix();
     }
 
+    if (this.displayRock) {
+      this.rock.display();
+    }
+
     // ---- END Primitive drawing section
     if (this.displayNormals)
-      this.sphere.enableNormalViz();
+      this.rock.enableNormalViz();
     else
-      this.sphere.disableNormalViz();
+      this.rock.disableNormalViz();
   }
 
 }

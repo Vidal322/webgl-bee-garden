@@ -1,5 +1,4 @@
 import {CGFobject} from '../lib/CGF.js';
-import {CGFappearance} from '../lib/CGF.js';
 /**
  * MySphere
  * @constructor
@@ -58,7 +57,7 @@ export class MySphere extends CGFobject {
     
                 // Update texture coordinates
                 s -= sInc;
-                if (j < this.slices) { // Only update s until the last slice
+                if (j < this.slices) { 
                     theta += thetaInc;
                 }
             }
@@ -82,9 +81,7 @@ export class MySphere extends CGFobject {
             }
             ind++;
         }
-    
-        //The defined indices (and corresponding vertices)
-        //will be read in groups of three to draw triangles
+
         this.primitiveType = this.scene.gl.TRIANGLES;
     
         this.initGLBuffers();
@@ -94,7 +91,6 @@ export class MySphere extends CGFobject {
     display() {
         this.texture.apply();
         super.display();
-
     }
     
 }
