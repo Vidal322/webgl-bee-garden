@@ -3,6 +3,7 @@ import { MyPlane } from "./MyPlane.js";
 import { MySphere} from './MySphere.js';
 import { MyPanorama } from "./MyPanorama.js";
 import { MyRock } from "./MyRock.js";
+import { MyRockSet } from "./MyRockSet.js";
 
 /**
  * MyScene
@@ -64,6 +65,7 @@ export class MyScene extends CGFscene {
     this.sphere = new MySphere(this, 16, 8, 10, this.earthTexture, false);
     this.panorama = new MyPanorama(this, 16, 16, 200, this.panoramaTexture);
     this.rock = new MyRock(this, 16, 8, 3, this.rockTexture);
+    this.rockSet = new MyRockSet(this, 4, 3, this.rockTexture);
 
     //Objects connected to MyInterface
     this.displayAxis = true;
@@ -71,8 +73,9 @@ export class MyScene extends CGFscene {
 
     this.displayPlane = false;
     this.displaySphere = false;
-    this.displayPanorama = false;
+    this.displayPanorama = true;
     this.displayRock = true;
+    this.displayRockSet = true;
 
     this.displayNormals = false;
 
@@ -134,14 +137,27 @@ export class MyScene extends CGFscene {
     }
 
     if (this.displayRock) {
+      this.pushMatrix();
+      this.translate(5, 0, -5);
       this.rock.display();
+      this.popMatrix();
     }
+
+    if (this.displayRockSet) {
+      this.pushMatrix();
+      this.translate(-5, 0, 2);
+      this.rockSet.display();
+      this.popMatrix();
+    }
+
 
     // ---- END Primitive drawing section
     if (this.displayNormals)
       this.rock.enableNormalViz();
     else
       this.rock.disableNormalViz();
-  }
+    
+
+    }
 
 }
