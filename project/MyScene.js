@@ -4,6 +4,9 @@ import { MySphere} from './MySphere.js';
 import { MyPanorama } from "./MyPanorama.js";
 import { MyRock } from "./MyRock.js";
 import { MyRockSet } from "./MyRockSet.js";
+import { MyEllipsoid } from "./MyEllipsoid.js";
+import { MyBee } from "./MyBee.js";
+import { MyCylinder } from "./MyCylinder.js";
 
 /**
  * MyScene
@@ -26,6 +29,10 @@ export class MyScene extends CGFscene {
     this.gl.enable(this.gl.DEPTH_TEST);
     this.gl.enable(this.gl.CULL_FACE);
     this.gl.depthFunc(this.gl.LEQUAL);
+
+    // Activate alpha-blending
+    this.gl.blendFunc(this.gl.SRC_ALPHA, this.gl.ONE_MINUS_SRC_ALPHA)
+    this.gl.enable(this.gl.BLEND)
 
     this.enableTextures(true);
 
@@ -57,6 +64,22 @@ export class MyScene extends CGFscene {
     this.rockTexture.setShininess(10.0);
     this.rockTexture.loadTexture('images/rock.jpeg');
     this.rockTexture.setTextureWrap('REPEAT', 'REPEAT');
+
+    this.beeTexture = new CGFappearance(this);
+    this.beeTexture.setAmbient(0.8, 0.8, 0.8, 1);
+    this.beeTexture.setDiffuse(0.9, 0.9, 0.9, 1);
+    this.beeTexture.setSpecular(0.1, 0.1, 0.1, 1);
+    this.beeTexture.setShininess(10.0);
+    this.beeTexture.loadTexture('images/bee.jpeg');
+    this.beeTexture.setTextureWrap('REPEAT', 'REPEAT');
+    
+    this.blackColor = new CGFappearance(this);
+    this.blackColor.setAmbient(0, 0, 0, 1);
+    this.blackColor.setDiffuse(0, 0, 0, 1);
+    this.blackColor.setSpecular(0, 0, 0, 1);
+    this.blackColor.setShininess(10.0);
+  
+    
     
     
     //Initialize scene objects
@@ -66,16 +89,18 @@ export class MyScene extends CGFscene {
     this.panorama = new MyPanorama(this, 16, 16, 200, this.panoramaTexture);
     this.rock = new MyRock(this, 16, 8, 3, this.rockTexture);
     this.rockSet = new MyRockSet(this, 4, 3, this.rockTexture);
-
+    this.bee = new MyBee(this, this.beeTexture, this.blackColor);
+    this.cylinder = new MyCylinder(this, 16, 8, 5, 0.1, this.blackColor);
     //Objects connected to MyInterface
     this.displayAxis = true;
     this.scaleFactor = 1;
 
     this.displayPlane = false;
     this.displaySphere = false;
-    this.displayPanorama = true;
-    this.displayRock = true;
-    this.displayRockSet = true;
+    this.displayPanorama = false;
+    this.displayRock = false;
+    this.displayRockSet = false;
+    this.displayBee = true;
 
     this.displayNormals = false;
 
@@ -150,7 +175,15 @@ export class MyScene extends CGFscene {
       this.popMatrix();
     }
 
+    //this.ellipsoid.display();
 
+    if (this.displayBee) {
+      this.pushMatrix();
+      this.translate(0, 0, 0);
+      this.bee.display();
+      this.popMatrix();
+    }
+    this.cylinder.display();
     // ---- END Primitive drawing section
     if (this.displayNormals)
       this.rock.enableNormalViz();

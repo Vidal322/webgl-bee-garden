@@ -28,6 +28,7 @@ export class MyInterface extends CGFinterface {
         this.gui.add(this.scene, 'displayRock').name('Display Rock');   
         this.gui.add(this.scene, 'displayNormals').name('Display Normals');
         this.gui.add(this.scene, 'displayRockSet').name('Display Rock Set');
+        this.gui.add(this.scene, 'displayBee').name('Display Bee');
         return true;
     }
 }

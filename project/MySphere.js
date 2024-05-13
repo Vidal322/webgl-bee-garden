@@ -44,13 +44,13 @@ export class MySphere extends CGFobject {
                 var normalY = Math.cos(phi);
                 var normalZ = Math.sin(phi) * Math.sin(theta);
     
-                // Normalize the normal vector
-                var length = Math.sqrt(normalX * normalX + normalY * normalY + normalZ * normalZ);
-                if (this.inverted) length *= -1;
-                normalX /= length;
-                normalY /= length;
-                normalZ /= length;
-    
+
+                if (this.inverted) {
+                    normalX = -normalX;
+                    normalY = -normalY;
+                    normalZ = -normalZ;
+                }
+  
                 this.vertices.push(x, y, z);
                 this.normals.push(normalX, normalY, normalZ);
                 this.texCoords.push(s, t);
