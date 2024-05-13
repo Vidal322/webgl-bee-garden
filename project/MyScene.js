@@ -2,6 +2,8 @@ import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFshader, CGFtexture } fr
 import { MyPlane } from "./MyPlane.js";
 import { MyPetal } from "./MyPetal.js";
 import { MyReceptacle } from "./MyReceptacle.js";
+import { MyStem } from "./MyStem.js";
+import { MyFlower } from "./MyFlower.js";
 
 /**
  * MyScene
@@ -31,13 +33,17 @@ export class MyScene extends CGFscene {
     this.axis = new CGFaxis(this);
     this.plane = new MyPlane(this,30);
     this.petal = new MyPetal(this);
-    this.receptacle = new MyReceptacle(this);
+    this.receptacle = new MyReceptacle(this, 64, 32, 10);
+    this.stem = new MyStem(this, 32, 16);
+    this.flower = new MyFlower(this);
 
     //Objects connected to MyInterface
     this.displayAxis = true;
     this.scaleFactor = 1;
     this.displayPetal = false;
     this.displayReceptacle = true;
+    this.displayStem = false;
+    this.displayFlower = false;
 
     this.enableTextures(true);
 
@@ -103,6 +109,15 @@ export class MyScene extends CGFscene {
     if (this.displayReceptacle == true) {
       this.receptacle.display();
     }
+
+    if (this.displayStem == true) {
+      this.stem.display();
+    }
+
+    if (this.displayFlower == true) {
+      this.flower.display();
+    }
+
 
     // ---- END Primitive drawing section
   }

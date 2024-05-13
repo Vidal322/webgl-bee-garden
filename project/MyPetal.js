@@ -1,4 +1,6 @@
 import {CGFobject} from '../lib/CGF.js';
+import {CGFappearance} from '../lib/CGF.js';
+
 /**
  * MyPetal
  * @constructor
@@ -8,6 +10,7 @@ export class MyPetal extends CGFobject {
 	constructor(scene) {
 		super(scene);
 		this.initBuffers();
+		this.initMaterials(1, 0.5, 0.5);
 	}
 	
 	initBuffers() {
@@ -29,5 +32,13 @@ export class MyPetal extends CGFobject {
 		this.primitiveType = this.scene.gl.TRIANGLES;
 
 		this.initGLBuffers();
+	}
+
+	initMaterials(r, g, b) {
+		this.petalMaterial = new CGFappearance(this.scene);
+		this.petalMaterial.setAmbient(r, g, b, 1.0);
+		this.petalMaterial.setDiffuse(r, g, b, 1.0);
+		this.petalMaterial.setSpecular(r, g, b, 1.0);
+		this.petalMaterial.setShininess(10.0);
 	}
 }
