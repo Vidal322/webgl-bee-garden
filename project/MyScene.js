@@ -1,5 +1,9 @@
 import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFshader, CGFtexture } from "../lib/CGF.js";
 import { MyPlane } from "./MyPlane.js";
+import { MyPetal } from "./MyPetal.js";
+import { MyReceptacle } from "./MyReceptacle.js";
+import { MyStem } from "./MyStem.js";
+import { MyFlower } from "./MyFlower.js";
 import { MySphere} from './MySphere.js';
 import { MyPanorama } from "./MyPanorama.js";
 import { MyRock } from "./MyRock.js";
@@ -13,9 +17,11 @@ import { MyCylinder } from "./MyCylinder.js";
  * @constructor
  */
 export class MyScene extends CGFscene {
+
   constructor() {
     super();
   }
+
   init(application) {
     super.init(application);
     
@@ -85,6 +91,11 @@ export class MyScene extends CGFscene {
     //Initialize scene objects
     this.axis = new CGFaxis(this);
     this.plane = new MyPlane(this,30);
+    this.petal = new MyPetal(this);
+    this.receptacle = new MyReceptacle(this, 64, 32, 10);
+    this.stem = new MyStem(this, 32, 16);
+    this.flower = new MyFlower(this);
+
     this.sphere = new MySphere(this, 16, 8, 10, this.earthTexture, false);
     this.panorama = new MyPanorama(this, 16, 16, 200, this.panoramaTexture);
     this.rock = new MyRock(this, 16, 8, 3, this.rockTexture);
@@ -94,6 +105,10 @@ export class MyScene extends CGFscene {
     //Objects connected to MyInterface
     this.displayAxis = true;
     this.scaleFactor = 1;
+    this.displayPetal = false;
+    this.displayReceptacle = true;
+    this.displayStem = false;
+    this.displayFlower = false;
 
     this.displayPlane = false;
     this.displaySphere = false;
@@ -102,9 +117,14 @@ export class MyScene extends CGFscene {
     this.displayRockSet = false;
     this.displayBee = true;
 
+    this.texture = new CGFtexture(this, "images/terrain.jpg");
+    this.appearance = new CGFappearance(this);
+    this.appearance.setTexture(this.texture);
+    this.appearance.setTextureWrap('REPEAT', 'REPEAT');
     this.displayNormals = false;
 
   }
+
   initLights() {
     this.lights[0].setPosition(15, 0, 5, 1);
     this.lights[0].setDiffuse(1.0, 1.0, 1.0, 1.0);
@@ -112,6 +132,7 @@ export class MyScene extends CGFscene {
     this.lights[0].enable();
     this.lights[0].update();
   }
+
   initCameras() {
     this.camera = new CGFcamera(
       1.0,
@@ -121,12 +142,14 @@ export class MyScene extends CGFscene {
       vec3.fromValues(0, 0, 0)
     );
   }
+
   setDefaultAppearance() {
     this.setAmbient(0.2, 0.4, 0.8, 1.0);
     this.setDiffuse(0.2, 0.4, 0.8, 1.0);
     this.setSpecular(0.2, 0.4, 0.8, 1.0);
     this.setShininess(10.0);
   }
+
   display() {
     // ---- BEGIN Background, camera and axis setup
     // Clear image and depth buffer everytime we update the scene
@@ -161,6 +184,23 @@ export class MyScene extends CGFscene {
       this.popMatrix();
     }
 
+    if (this.displayPetal == true) {
+      this.petal.display();
+    }
+
+    if (this.displayReceptacle == true) {
+      this.receptacle.display();
+    }
+
+    if (this.displayStem == true) {
+      this.stem.display();
+    }
+
+    if (this.displayFlower == true) {
+      this.flower.display();
+    }
+
+
     if (this.displayRock) {
       this.pushMatrix();
       this.translate(5, 0, -5);
@@ -189,8 +229,5 @@ export class MyScene extends CGFscene {
       this.rock.enableNormalViz();
     else
       this.rock.disableNormalViz();
-    
-
     }
-
 }
