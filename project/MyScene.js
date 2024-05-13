@@ -91,20 +91,17 @@ export class MyScene extends CGFscene {
     //Initialize scene objects
     this.axis = new CGFaxis(this);
     this.plane = new MyPlane(this,30);
-<<<<<<< project/MyScene.js
     this.petal = new MyPetal(this);
     this.receptacle = new MyReceptacle(this, 64, 32, 10);
     this.stem = new MyStem(this, 32, 16);
     this.flower = new MyFlower(this);
 
-=======
     this.sphere = new MySphere(this, 16, 8, 10, this.earthTexture, false);
     this.panorama = new MyPanorama(this, 16, 16, 200, this.panoramaTexture);
     this.rock = new MyRock(this, 16, 8, 3, this.rockTexture);
     this.rockSet = new MyRockSet(this, 4, 3, this.rockTexture);
     this.bee = new MyBee(this, this.beeTexture, this.blackColor);
     this.cylinder = new MyCylinder(this, 16, 8, 5, 0.1, this.blackColor);
->>>>>>> project/MyScene.js
     //Objects connected to MyInterface
     this.displayAxis = true;
     this.scaleFactor = 1;
@@ -120,14 +117,11 @@ export class MyScene extends CGFscene {
     this.displayRockSet = false;
     this.displayBee = true;
 
-<<<<<<< project/MyScene.js
-  this.texture = new CGFtexture(this, "images/terrain.jpg");
-  this.appearance = new CGFappearance(this);
-  this.appearance.setTexture(this.texture);
-  this.appearance.setTextureWrap('REPEAT', 'REPEAT');
-=======
+    this.texture = new CGFtexture(this, "images/terrain.jpg");
+    this.appearance = new CGFappearance(this);
+    this.appearance.setTexture(this.texture);
+    this.appearance.setTextureWrap('REPEAT', 'REPEAT');
     this.displayNormals = false;
->>>>>>> project/MyScene.js
 
   }
 
@@ -190,7 +184,6 @@ export class MyScene extends CGFscene {
       this.popMatrix();
     }
 
-<<<<<<< project/MyScene.js
     if (this.displayPetal == true) {
       this.petal.display();
     }
@@ -208,7 +201,6 @@ export class MyScene extends CGFscene {
     }
 
 
-=======
     if (this.displayRock) {
       this.pushMatrix();
       this.translate(5, 0, -5);
@@ -232,14 +224,10 @@ export class MyScene extends CGFscene {
       this.popMatrix();
     }
     this.cylinder.display();
->>>>>>> project/MyScene.js
     // ---- END Primitive drawing section
     if (this.displayNormals)
       this.rock.enableNormalViz();
     else
       this.rock.disableNormalViz();
-    
-
     }
-
 }
