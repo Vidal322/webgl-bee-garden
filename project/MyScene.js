@@ -4,6 +4,13 @@ import { MyPetal } from "./MyPetal.js";
 import { MyReceptacle } from "./MyReceptacle.js";
 import { MyStem } from "./MyStem.js";
 import { MyFlower } from "./MyFlower.js";
+import { MySphere} from './MySphere.js';
+import { MyPanorama } from "./MyPanorama.js";
+import { MyRock } from "./MyRock.js";
+import { MyRockSet } from "./MyRockSet.js";
+import { MyEllipsoid } from "./MyEllipsoid.js";
+import { MyBee } from "./MyBee.js";
+import { MyCylinder } from "./MyCylinder.js";
 
 /**
  * MyScene
@@ -29,14 +36,75 @@ export class MyScene extends CGFscene {
     this.gl.enable(this.gl.CULL_FACE);
     this.gl.depthFunc(this.gl.LEQUAL);
 
+    // Activate alpha-blending
+    this.gl.blendFunc(this.gl.SRC_ALPHA, this.gl.ONE_MINUS_SRC_ALPHA)
+    this.gl.enable(this.gl.BLEND)
+
+    this.enableTextures(true);
+
+    this.texture = new CGFtexture(this, "images/terrain.jpg");
+    this.appearance = new CGFappearance(this);
+    this.appearance.setTexture(this.texture);
+    this.appearance.setTextureWrap('REPEAT', 'REPEAT');
+    
+    this.earthTexture = new CGFappearance(this);
+    this.earthTexture.setAmbient(0.8, 0.8, 0.8, 1);
+    this.earthTexture.setDiffuse(0.9, 0.9, 0.9, 1);
+    this.earthTexture.setSpecular(0.1, 0.1, 0.1, 1);
+    this.earthTexture.setShininess(10.0);
+    this.earthTexture.loadTexture('images/earth.jpg');
+    this.earthTexture.setTextureWrap('REPEAT', 'REPEAT');
+
+    this.panoramaTexture = new CGFappearance(this);
+    this.panoramaTexture.setAmbient(0.8, 0.8, 0.8, 1);
+    this.panoramaTexture.setDiffuse(0.9, 0.9, 0.9, 1);
+    this.panoramaTexture.setSpecular(0.1, 0.1, 0.1, 1);
+    this.panoramaTexture.setShininess(10.0);
+    this.panoramaTexture.loadTexture('images/panorama.jpg');
+    this.panoramaTexture.setTextureWrap('REPEAT', 'REPEAT');
+
+    this.rockTexture = new CGFappearance(this);
+    this.rockTexture.setAmbient(0.8, 0.8, 0.8, 1);
+    this.rockTexture.setDiffuse(0.9, 0.9, 0.9, 1);
+    this.rockTexture.setSpecular(0.1, 0.1, 0.1, 1);
+    this.rockTexture.setShininess(10.0);
+    this.rockTexture.loadTexture('images/rock.jpeg');
+    this.rockTexture.setTextureWrap('REPEAT', 'REPEAT');
+
+    this.beeTexture = new CGFappearance(this);
+    this.beeTexture.setAmbient(0.8, 0.8, 0.8, 1);
+    this.beeTexture.setDiffuse(0.9, 0.9, 0.9, 1);
+    this.beeTexture.setSpecular(0.1, 0.1, 0.1, 1);
+    this.beeTexture.setShininess(10.0);
+    this.beeTexture.loadTexture('images/bee.jpeg');
+    this.beeTexture.setTextureWrap('REPEAT', 'REPEAT');
+    
+    this.blackColor = new CGFappearance(this);
+    this.blackColor.setAmbient(0, 0, 0, 1);
+    this.blackColor.setDiffuse(0, 0, 0, 1);
+    this.blackColor.setSpecular(0, 0, 0, 1);
+    this.blackColor.setShininess(10.0);
+  
+    
+    
+    
     //Initialize scene objects
     this.axis = new CGFaxis(this);
     this.plane = new MyPlane(this,30);
+<<<<<<< project/MyScene.js
     this.petal = new MyPetal(this);
     this.receptacle = new MyReceptacle(this, 64, 32, 10);
     this.stem = new MyStem(this, 32, 16);
     this.flower = new MyFlower(this);
 
+=======
+    this.sphere = new MySphere(this, 16, 8, 10, this.earthTexture, false);
+    this.panorama = new MyPanorama(this, 16, 16, 200, this.panoramaTexture);
+    this.rock = new MyRock(this, 16, 8, 3, this.rockTexture);
+    this.rockSet = new MyRockSet(this, 4, 3, this.rockTexture);
+    this.bee = new MyBee(this, this.beeTexture, this.blackColor);
+    this.cylinder = new MyCylinder(this, 16, 8, 5, 0.1, this.blackColor);
+>>>>>>> project/MyScene.js
     //Objects connected to MyInterface
     this.displayAxis = true;
     this.scaleFactor = 1;
@@ -45,18 +113,28 @@ export class MyScene extends CGFscene {
     this.displayStem = false;
     this.displayFlower = false;
 
-    this.enableTextures(true);
+    this.displayPlane = false;
+    this.displaySphere = false;
+    this.displayPanorama = false;
+    this.displayRock = false;
+    this.displayRockSet = false;
+    this.displayBee = true;
 
+<<<<<<< project/MyScene.js
   this.texture = new CGFtexture(this, "images/terrain.jpg");
   this.appearance = new CGFappearance(this);
   this.appearance.setTexture(this.texture);
   this.appearance.setTextureWrap('REPEAT', 'REPEAT');
+=======
+    this.displayNormals = false;
+>>>>>>> project/MyScene.js
 
   }
 
   initLights() {
     this.lights[0].setPosition(15, 0, 5, 1);
     this.lights[0].setDiffuse(1.0, 1.0, 1.0, 1.0);
+    this.lights[0].setAmbient(1,1,1,1);
     this.lights[0].enable();
     this.lights[0].update();
   }
@@ -91,17 +169,28 @@ export class MyScene extends CGFscene {
 
     // Draw axis
     if (this.displayAxis) this.axis.display();
+// ---- BEGIN Primitive drawing section    
+    
+    if (this.displaySphere) this.sphere.display();
 
-    // ---- BEGIN Primitive drawing section
+    if (this.displayPlane) {
+      this.pushMatrix();
+      this.appearance.apply();
+      this.translate(0,-100,0);
+      this.scale(400,400,400);
+      this.rotate(-Math.PI/2.0,1,0,0);
+      this.plane.display();
+      this.popMatrix();
+    }
 
-    this.pushMatrix();
-    this.appearance.apply();
-    this.translate(0,-100,0);
-    this.scale(400,400,400);
-    this.rotate(-Math.PI/2.0,1,0,0);
-    this.plane.display();
-    this.popMatrix();
+    if (this.displayPanorama) {
+      this.pushMatrix();
+      this.translate(this.camera.position[0], this.camera.position[1], this.camera.position[2]);
+      this.panorama.display();
+      this.popMatrix();
+    }
 
+<<<<<<< project/MyScene.js
     if (this.displayPetal == true) {
       this.petal.display();
     }
@@ -119,6 +208,38 @@ export class MyScene extends CGFscene {
     }
 
 
+=======
+    if (this.displayRock) {
+      this.pushMatrix();
+      this.translate(5, 0, -5);
+      this.rock.display();
+      this.popMatrix();
+    }
+
+    if (this.displayRockSet) {
+      this.pushMatrix();
+      this.translate(-5, 0, 2);
+      this.rockSet.display();
+      this.popMatrix();
+    }
+
+    //this.ellipsoid.display();
+
+    if (this.displayBee) {
+      this.pushMatrix();
+      this.translate(0, 0, 0);
+      this.bee.display();
+      this.popMatrix();
+    }
+    this.cylinder.display();
+>>>>>>> project/MyScene.js
     // ---- END Primitive drawing section
-  }
+    if (this.displayNormals)
+      this.rock.enableNormalViz();
+    else
+      this.rock.disableNormalViz();
+    
+
+    }
+
 }
