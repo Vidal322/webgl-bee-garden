@@ -1,6 +1,6 @@
 import {CGFobject} from '../lib/CGF.js';
 import {CGFappearance} from '../lib/CGF.js';
-import {MySphere} from '.'
+import { MySphere } from './MySphere.js';
 /**
  * MyReceptacle
  * @constructor
@@ -13,14 +13,10 @@ export class MyReceptacle extends CGFobject {
         this.slices = slices;
         this.stacks = stacks;
         this.radius = radius;
+        this.sphere = new MySphere(scene, slices, stacks, radius);
 		this.initBuffers();
         this.initMaterials(1.0, 1.0, 0.0);
-        this.initNormalVizBuffers();
 	}
-	
-    initBuffers() {
-        
-    }
         
     initMaterials(r, g, b) {
         this.material = new CGFappearance(this.scene);
@@ -32,6 +28,7 @@ export class MyReceptacle extends CGFobject {
 
     display() {
         this.material.apply();
+        this.sphere.display();
         super.display();
     }
 }

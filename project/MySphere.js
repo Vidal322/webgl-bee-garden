@@ -6,7 +6,7 @@ import {CGFobject} from '../lib/CGF.js';
  */
 export class MySphere extends CGFobject {
 
-	constructor(scene, slices, stacks, radius, texture, inverted = false) {
+	constructor(scene, slices, stacks, radius, texture = null, inverted = false) {
 		super(scene);
         this.slices = slices;
         this.stacks = stacks;
@@ -89,7 +89,9 @@ export class MySphere extends CGFobject {
         
 
     display() {
-        this.texture.apply();
+        if (this.texture != null) {
+            this.texture.apply();
+        } 
         super.display();
     }
     
