@@ -1,18 +1,27 @@
 import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFshader, CGFtexture } from "../lib/CGF.js";
 import { MyPlane } from "./MyPlane.js";
+import { MyPetal } from "./MyPetal.js";
+import { MyReceptacle } from "./MyReceptacle.js";
+import { MyStem } from "./MyStem.js";
+import { MyFlower } from "./MyFlower.js";
 import { MySphere} from './MySphere.js';
 import { MyPanorama } from "./MyPanorama.js";
 import { MyRock } from "./MyRock.js";
 import { MyRockSet } from "./MyRockSet.js";
 import { MyBee } from "./MyBee.js";
+import { MyCylinder } from "./MyCylinder.js";
+//import { MyGarden } from "./MyGarden.js";
+
 /**
  * MyScene
  * @constructor
  */
 export class MyScene extends CGFscene {
+
   constructor() {
     super();
   }
+
   init(application) {
     super.init(application);
     
@@ -84,26 +93,43 @@ export class MyScene extends CGFscene {
     this.wingTexture.loadTexture('images/wing.jpg');
     this.wingTexture.setTextureWrap('REPEAT', 'REPEAT');
     
-    
-    
     //Initialize scene objects
     this.axis = new CGFaxis(this);
     this.plane = new MyPlane(this,30);
+    this.petal = new MyPetal(this);
+    this.receptacle = new MyReceptacle(this, 64, 32, 0.5);
+    this.stem = new MyStem(this, 64, 32, 3, 0.5);
+    this.flower = new MyFlower(this, 3, "red", 3, 0.1);
     this.sphere = new MySphere(this, 16, 8, 10, this.earthTexture, false);
     this.panorama = new MyPanorama(this, 16, 16, 200, this.panoramaTexture);
     this.rock = new MyRock(this, 16, 8, 3, this.rockTexture);
     this.rockSet = new MyRockSet(this, 4, 3, this.rockTexture);
+    this.bee = new MyBee(this, this.beeTexture, this.blackColor);
+    this.cylinder = new MyCylinder(this, 16, 8, 5, 0.1, this.blackColor);
     this.bee = new MyBee(this, 0, 2,5, Math.PI/ 4,[0,0,0], this.beeTexture, this.blackColor, this.wingTexture, this.blackColor);
+    //this.garden = new MyGarden(this);
+
     //Objects connected to MyInterface
     this.displayAxis = true;
+
+    this.displayPetal = false;
+    this.displayReceptacle = false;
+    this.displayStem = false;
+    this.displayFlower = true;
 
     this.displayPlane = false;
     this.displaySphere = false;
     this.displayPanorama = false;
     this.displayRock = false;
     this.displayRockSet = false;
-    this.displayBee = true;
+    this.displayBee = false;
+    this.displayCilinder = false;
+    this.displayGarden = false;
 
+    this.texture = new CGFtexture(this, "images/terrain.jpg");
+    this.appearance = new CGFappearance(this);
+    this.appearance.setTexture(this.texture);
+    this.appearance.setTextureWrap('REPEAT', 'REPEAT');
     this.displayNormals = false;
 
     this.speedFactor = 1;
@@ -111,6 +137,7 @@ export class MyScene extends CGFscene {
 
     this.setUpdatePeriod(20);
   }
+
   initLights() {
     this.lights[0].setPosition(15, 0, 5, 1);
     this.lights[0].setDiffuse(1.0, 1.0, 1.0, 1.0);
@@ -118,6 +145,7 @@ export class MyScene extends CGFscene {
     this.lights[0].enable();
     this.lights[0].update();
   }
+
   initCameras() {
     this.camera = new CGFcamera(
       1.0,
@@ -127,12 +155,14 @@ export class MyScene extends CGFscene {
       vec3.fromValues(0, 0, 0)
     );
   }
+
   setDefaultAppearance() {
     this.setAmbient(0.2, 0.4, 0.8, 1.0);
     this.setDiffuse(0.2, 0.4, 0.8, 1.0);
     this.setSpecular(0.2, 0.4, 0.8, 1.0);
     this.setShininess(10.0);
   }
+
   display() {
     // ---- BEGIN Background, camera and axis setup
     // Clear image and depth buffer everytime we update the scene
@@ -167,6 +197,23 @@ export class MyScene extends CGFscene {
       this.popMatrix();
     }
 
+    if (this.displayPetal) {
+      this.petal.display();
+    }
+
+    if (this.displayReceptacle) {
+      this.receptacle.display();
+    }
+
+    if (this.displayStem) {
+      this.stem.display();
+    }
+
+    if (this.displayFlower) {
+      this.flower.display();
+    }
+
+
     if (this.displayRock) {
       this.pushMatrix();
       this.translate(5, 0, -5);
@@ -188,13 +235,20 @@ export class MyScene extends CGFscene {
       this.bee.display();
       this.popMatrix();
     }
+
+    if (this.displayCilinder) {
+      this.cylinder.display();
+    }
+
+    // if (this.displayGarden) {
+    //   this.garden.display();
+    // }
+
     // ---- END Primitive drawing section
     if (this.displayNormals)
       this.rock.enableNormalViz();
     else
       this.rock.disableNormalViz();
-    
-
     }
 
     checkKeys() {

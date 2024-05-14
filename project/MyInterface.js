@@ -19,6 +19,11 @@ export class MyInterface extends CGFinterface {
 
         //Checkbox element in GUI
         this.gui.add(this.scene, 'displayAxis').name('Display Axis');
+        this.gui.add(this.scene, 'displayPetal').name('Display Petal');
+        this.gui.add(this.scene, 'displayReceptacle').name('Disp. Receptacle');
+        this.gui.add(this.scene, 'displayStem').name('Disp. Stem');
+        this.gui.add(this.scene, 'displayFlower').name('Disp. Flower');
+        this.gui.add(this.scene, 'displayGarden').name('Disp. Garden');
 
         //Slider element in GUI
         this.gui.add(this.scene, 'displayPlane').name('Display Plane');
