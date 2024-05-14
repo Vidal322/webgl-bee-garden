@@ -11,6 +11,7 @@ import { MyRockSet } from "./MyRockSet.js";
 import { MyEllipsoid } from "./MyEllipsoid.js";
 import { MyBee } from "./MyBee.js";
 import { MyCylinder } from "./MyCylinder.js";
+import { MyGarden } from "./MyGarden.js";
 
 /**
  * MyScene
@@ -86,36 +87,37 @@ export class MyScene extends CGFscene {
     this.blackColor.setShininess(10.0);
   
     
-    
-    
     //Initialize scene objects
     this.axis = new CGFaxis(this);
     this.plane = new MyPlane(this,30);
     this.petal = new MyPetal(this);
-    this.receptacle = new MyReceptacle(this, 64, 32, 10);
-    this.stem = new MyStem(this, 32, 16);
-    this.flower = new MyFlower(this);
-
+    this.receptacle = new MyReceptacle(this, 64, 32, 0.5);
+    this.stem = new MyStem(this, 64, 32, 3, 0.5);
+    this.flower = new MyFlower(this, 3, "red", 3, 0.1);
     this.sphere = new MySphere(this, 16, 8, 10, this.earthTexture, false);
     this.panorama = new MyPanorama(this, 16, 16, 200, this.panoramaTexture);
     this.rock = new MyRock(this, 16, 8, 3, this.rockTexture);
     this.rockSet = new MyRockSet(this, 4, 3, this.rockTexture);
     this.bee = new MyBee(this, this.beeTexture, this.blackColor);
     this.cylinder = new MyCylinder(this, 16, 8, 5, 0.1, this.blackColor);
+    this.garden = new MyGarden(this);
+
     //Objects connected to MyInterface
     this.displayAxis = true;
     this.scaleFactor = 1;
     this.displayPetal = false;
-    this.displayReceptacle = true;
+    this.displayReceptacle = false;
     this.displayStem = false;
-    this.displayFlower = false;
+    this.displayFlower = true;
 
     this.displayPlane = false;
     this.displaySphere = false;
     this.displayPanorama = false;
     this.displayRock = false;
     this.displayRockSet = false;
-    this.displayBee = true;
+    this.displayBee = false;
+    this.displayCilinder = false;
+    this.displayGarden = false;
 
     this.texture = new CGFtexture(this, "images/terrain.jpg");
     this.appearance = new CGFappearance(this);
@@ -184,19 +186,19 @@ export class MyScene extends CGFscene {
       this.popMatrix();
     }
 
-    if (this.displayPetal == true) {
+    if (this.displayPetal) {
       this.petal.display();
     }
 
-    if (this.displayReceptacle == true) {
+    if (this.displayReceptacle) {
       this.receptacle.display();
     }
 
-    if (this.displayStem == true) {
+    if (this.displayStem) {
       this.stem.display();
     }
 
-    if (this.displayFlower == true) {
+    if (this.displayFlower) {
       this.flower.display();
     }
 
@@ -223,7 +225,15 @@ export class MyScene extends CGFscene {
       this.bee.display();
       this.popMatrix();
     }
-    this.cylinder.display();
+
+    if (this.displayCilinder) {
+      this.cylinder.display();
+    }
+
+    if (this.displayGarden) {
+      this.garden.display();
+    }
+
     // ---- END Primitive drawing section
     if (this.displayNormals)
       this.rock.enableNormalViz();
