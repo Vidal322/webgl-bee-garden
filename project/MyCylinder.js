@@ -5,7 +5,7 @@ import {CGFobject} from '../lib/CGF.js';
  * @param scene - Reference to MyScene object
  */
 export class MyCylinder extends CGFobject {
-	constructor(scene, slices, stacks, height, radius, texture) {
+	constructor(scene, slices, stacks, height, radius, texture = null) {
 		super(scene);
 		this.slices = slices;
 		this.stacks = stacks;
@@ -79,7 +79,9 @@ export class MyCylinder extends CGFobject {
 	}
 
 	display() {
-		this.texture.apply();
+		if (this.texture != null) {
+			this.texture.apply();
+		}
         super.display();
 	}
 }
