@@ -64,13 +64,7 @@ export class MyScene extends CGFscene {
     this.panoramaTexture.loadTexture('images/panorama.jpg');
     this.panoramaTexture.setTextureWrap('REPEAT', 'REPEAT');
 
-    this.rockTexture = new CGFappearance(this);
-    this.rockTexture.setAmbient(0.8, 0.8, 0.8, 1);
-    this.rockTexture.setDiffuse(0.9, 0.9, 0.9, 1);
-    this.rockTexture.setSpecular(0.1, 0.1, 0.1, 1);
-    this.rockTexture.setShininess(10.0);
-    this.rockTexture.loadTexture('images/rock.jpeg');
-    this.rockTexture.setTextureWrap('REPEAT', 'REPEAT');
+    
 
     this.beeTexture = new CGFappearance(this);
     this.beeTexture.setAmbient(0.8, 0.8, 0.8, 1);
@@ -90,17 +84,15 @@ export class MyScene extends CGFscene {
     //Initialize scene objects
     this.axis = new CGFaxis(this);
     this.plane = new MyPlane(this,30);
-    this.petal = new MyPetal(this);
-    this.receptacle = new MyReceptacle(this, 64, 32, 0.5);
     this.stem = new MyStem(this, 64, 32, 3, 0.5);
-    this.flower = new MyFlower(this, 3, "red", 3, 0.1);
+    this.flower = new MyFlower(this);
     this.sphere = new MySphere(this, 16, 8, 10, this.earthTexture, false);
     this.panorama = new MyPanorama(this, 16, 16, 200, this.panoramaTexture);
     this.rock = new MyRock(this, 16, 8, 3, this.rockTexture);
     this.rockSet = new MyRockSet(this, 4, 3, this.rockTexture);
     this.bee = new MyBee(this, this.beeTexture, this.blackColor);
     this.cylinder = new MyCylinder(this, 16, 8, 5, 0.1, this.blackColor);
-    this.garden = new MyGarden(this);
+    this.garden = new MyGarden(this, 5, 5);
 
     //Objects connected to MyInterface
     this.displayAxis = true;
