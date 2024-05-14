@@ -4,10 +4,7 @@ import { MySphere} from './MySphere.js';
 import { MyPanorama } from "./MyPanorama.js";
 import { MyRock } from "./MyRock.js";
 import { MyRockSet } from "./MyRockSet.js";
-import { MyEllipsoid } from "./MyEllipsoid.js";
 import { MyBee } from "./MyBee.js";
-import { MyCylinder } from "./MyCylinder.js";
-
 /**
  * MyScene
  * @constructor
@@ -79,6 +76,13 @@ export class MyScene extends CGFscene {
     this.blackColor.setSpecular(0, 0, 0, 1);
     this.blackColor.setShininess(10.0);
   
+    this.wingTexture = new CGFappearance(this);
+    this.wingTexture.setAmbient(0.8, 0.8, 0.8, 1);
+    this.wingTexture.setDiffuse(0.9, 0.9, 0.9, 1);
+    this.wingTexture.setSpecular(0.1, 0.1, 0.1, 1);
+    this.wingTexture.setShininess(10.0);
+    this.wingTexture.loadTexture('images/wing.jpg');
+    this.wingTexture.setTextureWrap('REPEAT', 'REPEAT');
     
     
     
@@ -89,11 +93,9 @@ export class MyScene extends CGFscene {
     this.panorama = new MyPanorama(this, 16, 16, 200, this.panoramaTexture);
     this.rock = new MyRock(this, 16, 8, 3, this.rockTexture);
     this.rockSet = new MyRockSet(this, 4, 3, this.rockTexture);
-    this.bee = new MyBee(this, this.beeTexture, this.blackColor);
-    this.cylinder = new MyCylinder(this, 16, 8, 5, 0.1, this.blackColor);
+    this.bee = new MyBee(this, 0, 2,5, Math.PI/ 4,[0,0,0], this.beeTexture, this.blackColor, this.wingTexture, this.blackColor);
     //Objects connected to MyInterface
     this.displayAxis = true;
-    this.scaleFactor = 1;
 
     this.displayPlane = false;
     this.displaySphere = false;
@@ -104,6 +106,10 @@ export class MyScene extends CGFscene {
 
     this.displayNormals = false;
 
+    this.speedFactor = 1;
+    this.scaleFactor = 1;
+
+    this.setUpdatePeriod(20);
   }
   initLights() {
     this.lights[0].setPosition(15, 0, 5, 1);
@@ -175,15 +181,13 @@ export class MyScene extends CGFscene {
       this.popMatrix();
     }
 
-    //this.ellipsoid.display();
-
     if (this.displayBee) {
       this.pushMatrix();
       this.translate(0, 0, 0);
+      this.scale(this.scaleFactor, this.scaleFactor, this.scaleFactor);
       this.bee.display();
       this.popMatrix();
     }
-    this.cylinder.display();
     // ---- END Primitive drawing section
     if (this.displayNormals)
       this.rock.enableNormalViz();
@@ -191,6 +195,47 @@ export class MyScene extends CGFscene {
       this.rock.disableNormalViz();
     
 
+    }
+
+    checkKeys() {
+      var text="Keys pressed: ";
+
+      var keysPressed=false;
+      // Check for key codes e.g. in https://keycode.info/
+      if (this.gui.isKeyPressed("KeyW")) {
+          this.bee.accelerate(0.00000000000001 * this.speedFactor);
+          text+=" W ";
+          keysPressed=true;
+      }
+      if (this.gui.isKeyPressed("KeyS")) {
+          this.bee.accelerate(-0.00000000000001 * this.speedFactor);
+          text+=" S ";
+          keysPressed=true;
+      }
+      if (this.gui.isKeyPressed("KeyA")) {
+          this.bee.turn(Math.PI/45 * this.speedFactor);
+          text+=" A ";
+          keysPressed=true;
+      }
+      if (this.gui.isKeyPressed("KeyD")) {
+          this.bee.turn(-Math.PI/45 * this.speedFactor);
+          text+=" D ";
+          keysPressed=true;
+      }
+      if (this.gui.isKeyPressed("KeyR")) {
+          this.bee.reset();
+          text+=" R ";
+          keysPressed=true;
+      }
+
+      if (keysPressed)
+          console.log(text);
+    }
+
+    update(t) {
+      this.ellapsedTime += t;
+      this.checkKeys();
+      this.bee.update(t);
     }
 
 }

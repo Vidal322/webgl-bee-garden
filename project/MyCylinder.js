@@ -36,6 +36,9 @@ export class MyCylinder extends CGFobject {
 		for (var i = 0; i <= this.stacks; i++) {
 			for (var j = 0; j <= this.slices; j++) {
 				var x = this.radius * Math.cos(theta);
+				var baseHeight = 0;
+
+				var z = baseHeight * i / this.stacks;
 				var y = this.radius * Math.sin(theta);
 				var z = this.height * i / this.stacks;
 
