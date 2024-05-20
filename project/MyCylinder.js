@@ -3,6 +3,11 @@ import {CGFobject} from '../lib/CGF.js';
  * MyCylinder
  * @constructor
  * @param scene - Reference to MyScene object
+ * @param slices - Number of slices
+ * @param stacks - Number of stacks
+ * @param height - Height of the cylinder
+ * @param radius - Radius of the cylinder
+ * @param texture - Texture of the cylinder, default is null
  */
 export class MyCylinder extends CGFobject {
 	constructor(scene, slices, stacks, height, radius, texture = null) {

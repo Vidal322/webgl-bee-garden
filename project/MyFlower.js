@@ -85,39 +85,45 @@ export class MyFlower extends CGFobject {
 
     display() {
 
+        // Total height of the stems
         let totalHeight = 0;
+
         // Radius of the petal, which depends on the flower radius and receptacle radius
         let petalRadiusScale = (this.flowerRadius - this.receptacleRadius) / 2;
 
 
         this.stemMaterial.apply();
         
+        // Display the stems and respective leaves (stem + petal) between them
+        // The leaves are displayed between the stems, alternating the side from left to right
         for (let i = 0; i < this.nStems; i++) {
             this.scene.pushMatrix();
             this.scene.translate(0, totalHeight, 0);
             this.stems[i].display();
             if (i > 0) {
                 this.scene.rotate((i % 2 ? -1 : 1) * Math.PI / 4, 0, 0, 1);
-                const leaf = new MyStem(this.scene, 64, 32, 1, 0.05);
-                leaf.display();
-                const petal = new MyPetal(this.scene, this.petalAngle);
+                const leafStem = new MyStem(this.scene, 64, 32, 1, 0.05);
+                leafStem.display();
+                const leafPetal = new MyPetal(this.scene, this.petalAngle);
                 this.petalMaterial.apply();
                 this.scene.translate(0, 1, 0);
                 this.scene.rotate(Math.PI, 0, 0, 1);
                 this.scene.scale(petalRadiusScale, petalRadiusScale, petalRadiusScale);
-                petal.display();
+                leafPetal.display();
                 this.stemMaterial.apply();
             }
             totalHeight += this.stems[i].height;
             this.scene.popMatrix();
         }
-
+        
+        // Display the receptacle at the top of the stems
         this.receptacleMaterial.apply();
         this.scene.pushMatrix();
         this.scene.translate(0, totalHeight, 0);
         this.receptacle.display();
         this.scene.popMatrix();
 
+        // Display the petals around the receptacle, rotating them until they complete a circle
         this.petalMaterial.apply();
         for (let i = 1; i <= this.nPetals; i++) {
             let angle = 2 * Math.PI / this.nPetals * i;
