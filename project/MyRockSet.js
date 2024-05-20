@@ -1,6 +1,14 @@
 // MyRockSet.js
 import { MyRock } from './MyRock.js';
 
+/**
+ * MyRockSet
+ * @constructor
+ * @param scene - Reference to MyScene object
+ * @param numRows - Number of rows
+ * @param maxRadius - Maximum radius of the rocks
+ * @param texture - Texture of the rocks
+ */ 
 export class MyRockSet {
     constructor(scene, numRows, maxRadius, texture) {
         this.scene = scene;
@@ -10,6 +18,7 @@ export class MyRockSet {
         this.rocks = [];
         this.translations = [];
         this.initRocks();
+        console.log(this.texture);
     }
 
     initRocks() {

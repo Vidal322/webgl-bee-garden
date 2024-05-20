@@ -1,5 +1,14 @@
 import { CGFobject } from '../lib/CGF.js';
 
+/**
+ * MyCircle
+ * @constructor
+ * @param scene - Reference to MyScene object
+ * @param slices - Number of slices for the definition of the circle
+ * @param radius - Radius of the circle
+ * @param texture - Texture of the circle
+ */
+
 export class MyCircle extends CGFobject {
     constructor(scene, slices, radius, texture) {
         super(scene);

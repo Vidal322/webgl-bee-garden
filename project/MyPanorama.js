@@ -5,6 +5,11 @@ import {MySphere} from './MySphere.js';
  * MyPanorama
  * @constructor
  * @param scene - Reference to MyScene object
+ * @param slices - Number of slices
+ * @param stacks - Number of stacks
+ * @param radius - Radius of the panorama
+ * @param texture - Texture of the panorama
+ * 
  */
 export class MyPanorama extends CGFobject {
 

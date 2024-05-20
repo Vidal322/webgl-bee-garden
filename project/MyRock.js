@@ -4,6 +4,11 @@ import {CGFobject} from '../lib/CGF.js';
  * MyRock
  * @constructor
  * @param scene - Reference to MyScene object
+ * @param slices - Number of slices
+ * @param stacks - Number of stacks
+ * @param radius - Radius of the rock
+ * @param texture - Texture of the rock
+ *  
  */
 export class MyRock extends CGFobject {
 
@@ -90,7 +95,8 @@ export class MyRock extends CGFobject {
     }
     
     display() {
-        this.texture.apply();
+        if (this.texture != null)
+            this.texture.apply();
         super.display();
     }
 }

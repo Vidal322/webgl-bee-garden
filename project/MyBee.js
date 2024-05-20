@@ -5,6 +5,21 @@ import { MyCylinder } from './MyCylinder.js';
 import { MyCircle } from './MyCircle.js';
 import { MyPollen } from './MyPollen.js';
 
+/**
+ * MyBee
+ * @constructor
+ * @param scene - Reference to MyScene object
+ * @param x - Initial x position
+ * @param y - Initial y position
+ * @param z - Initial z position
+ * @param orientation - Initial orientation on the y axis
+ * @param velocity - Initial velocity vector
+ * @param beeTexture - Texture for the bee's body
+ * @param eyesTexture - Texture for the bee's eyes
+ * @param wingTexture - Texture for the bee's wings
+ * @param antennaTexture - Texture for the bee's antennas
+ * @param pollenTexture - Texture for the pollen 
+ */
 export class MyBee extends CGFobject {
     constructor(scene, x,y,z, orientation, velocity, beeTexture, eyesTexture, wingTexture, antennaTexture, pollenTexture) {
         super(scene);
@@ -312,13 +327,9 @@ export class MyBee extends CGFobject {
 
             if (distance < this.scene.hive.radius + this.scene.hive.height/3) {
 
-            
-                // Calculate the distance to the hive
-                // Drop off the pollen
                 this.hasPollen = false;
                 this.scene.hive.addPollen();
-                // Reset the bee's position and orientation
-                this.reset();
+                this.isReturning = false;
             }
         }
 

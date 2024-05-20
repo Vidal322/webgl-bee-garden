@@ -1,5 +1,15 @@
 import { CGFobject } from '../lib/CGF.js';
 
+/**
+ * MyParallelepiped
+ * @constructor
+ * @param scene - Reference to MyScene object
+ * @param width - Width of the parallelepiped
+ * @param height - Height of the parallelepiped
+ * @param depth - Depth of the parallelepiped
+ * @param texture - Texture of the parallelepiped
+ */
+ 
 export class MyParallelepiped extends CGFobject {
     constructor(scene, width, height, depth, texture = null) {
         super(scene);
