@@ -118,17 +118,27 @@ export class MyScene extends CGFscene {
 
     this.grassShader = new CGFshader(this.gl, "shaders/grass.vert", "shaders/grass.frag");
 
+    this.rockTexture = new CGFappearance(this);
+    this.rockTexture.setAmbient(0.8, 0.8, 0.8, 1);
+    this.rockTexture.setDiffuse(0.9, 0.9, 0.9, 1);
+    this.rockTexture.setSpecular(0.1, 0.1, 0.1, 1);
+    this.rockTexture.setShininess(10.0);
+    this.rockTexture.loadTexture('images/rock.jpeg');
+    this.rockTexture.setTextureWrap('REPEAT', 'REPEAT');
+
     //Initialize scene objects
     this.axis = new CGFaxis(this);
     this.plane = new MyPlane(this,30);
     this.panorama = new MyPanorama(this, 16, 16, 200, this.panoramaTexture);
     this.sphere = new MySphere(this, 16, 8, 10, this.earthTexture, false);
     this.rockSet = new MyRockSet(this, 4, 3, this.rockTexture);
-    this.bee = new MyBee(this, 5,10,5, Math.PI/ 4,[0,0,0], this.beeTexture, this.blackColor, this.wingTexture, this.blackColor, this.pollenTexture);
+    this.bee = new MyBee(this, 5,10,5, Math.PI/ 4,[0,0,0], this.beeTexture, this.blackColor, this.wingTexture, this.blackColor, this.   pollenTexture);
     this.garden = new MyGarden(this, 5, 5);
-    this.hive = new MyHive(this, 20, 2, 20,16, 8, 5, 2, this.hiveTexture, this.hiveEntranceTexture, this.pollenTexture);
     this.pollen = new MyPollen(this,0,2,0, 16, 8, 0.5, 0.5, 0.5, this.pollenTexture);
     this.grassMatrix = new MyGrassMatrix(this);
+    this.hive = new MyHive(this, 20, 4, 20,16, 8, 5, 2, this.hiveTexture, this.hiveEntranceTexture, this.pollenTexture);
+
+    this.gravity = 5;
 
     //initialize pollens
     for (let i = 0; i <5; i++) {
@@ -140,7 +150,6 @@ export class MyScene extends CGFscene {
         let pollen = new MyPollen(this, x, y, z, 16, 8, flower.receptacleRadius, 0.5, 0.5, this.pollenTexture);
         this.pollens.push(pollen);
       }
-
     }
 
     //Objects connected to MyInterface
@@ -158,6 +167,7 @@ export class MyScene extends CGFscene {
 
     this.speedFactor = 1;
     this.scaleFactor = 1;
+
 
     this.setUpdatePeriod(20);
   }
@@ -208,7 +218,7 @@ export class MyScene extends CGFscene {
     if (this.displayPlane) {
       this.pushMatrix();
       this.appearance.apply();
-      this.translate(0,-100,0);
+      this.translate(0,-1,0);
       this.scale(400,400,400);
       this.rotate(-Math.PI/2.0,1,0,0);
       this.plane.display();
@@ -231,8 +241,9 @@ export class MyScene extends CGFscene {
     }
 
     if (this.displayRockSet) {
-      this.pushMatrix();
-      this.translate(-5, 0, 2);
+      this.pushMatrix(); 
+      this.translate(21, 3, 20.5);
+      this.scale(0.4, 0.4, 0.4);
       this.rockSet.display();
       this.popMatrix();
     }
@@ -246,6 +257,10 @@ export class MyScene extends CGFscene {
 
     if (this.displayHive) {
       this.hive.display();
+    }
+    
+    if (this.displayGarden) {
+      this.garden.display();
     }
 
     if (this.displayGrassMatrix) {

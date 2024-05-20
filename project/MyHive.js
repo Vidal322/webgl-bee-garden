@@ -3,6 +3,22 @@ import { MyCylinder } from './MyCylinder.js';
 import { MyParallelepiped } from './MyParallelepiped.js';
 import { MyPollen } from './MyPollen.js';
 
+/**
+ * MyHive
+ * @constructor
+ * @param scene - Reference to MyScene object
+ * @param x - x coordinate of the hive
+ * @param y - y coordinate of the hive
+ * @param z - z coordinate of the hive
+ * @param slices - Number of slices
+ * @param stacks - Number of stacks
+ * @param height - Height of the hive
+ * @param radius - Radius of the hive
+ * @param texture - Texture of the hive
+ * @param entranceTexture - Texture of the entrance
+ * @param pollenTexture - Texture of the pollen
+ */
+
 export class MyHive extends CGFobject {
 
     constructor(scene, x, y, z, slices, stacks, height, radius, texture, entranceTexture, pollenTexture) {

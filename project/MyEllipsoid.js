@@ -4,10 +4,17 @@ import {CGFobject} from '../lib/CGF.js';
  *
  * @constructor
  * @param scene - Reference to MyScene object
+ * @param slices - Number of slices
+ * @param stacks - Number of stacks
+ * @param radiusX - Radius in the x axis
+ * @param radiusY - Radius in the y axis
+ * @param radiusZ - Radius in the z axis
+ * @param texture - Texture of the ellipsoid, default is null
+ * 
  */
 export class MyEllipsoid extends CGFobject {
 
-	constructor(scene, slices = 16, stacks = 24, radiusX, radiusY, radiusZ, texture,) {
+	constructor(scene, slices = 16, stacks = 24, radiusX, radiusY, radiusZ, texture) {
 		super(scene);
         this.slices = slices;
         this.stacks = stacks;
