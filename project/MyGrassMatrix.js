@@ -1,4 +1,4 @@
-import { CGFobject, CGFappearance } from '../lib/CGF.js';
+import { CGFobject } from '../lib/CGF.js';
 import { MyGrass } from './MyGrass.js';
 
 /**
@@ -32,7 +32,7 @@ export class MyGrassMatrix extends CGFobject {
             let distance = 0;
             for (let j = 0; j < this.size; j++) {
                 this.scene.pushMatrix();
-                this.scene.translate(distance, 0, i * 0.5);
+                this.scene.translate(distance, 0, i);
                 this.scene.scale(this.xyScale[i][j][0], this.xyScale[i][j][1], 1);
                 distance += this.xyScale[i][j][0] * 2;
                 this.matrix[i][j].display();

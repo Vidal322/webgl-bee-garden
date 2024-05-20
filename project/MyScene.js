@@ -107,8 +107,16 @@ export class MyScene extends CGFscene {
     this.hiveEntranceTexture.loadTexture('images/hive.jpeg');
     this.hiveEntranceTexture.setTextureWrap('REPEAT', 'REPEAT');
 
+    this.grassColor = [0.0, 1.0, 0.0];
+    this.grassMaterial = new CGFappearance(this);
+    this.grassMaterial.setAmbient(this.grassColor[0], this.grassColor[1], this.grassColor[2], 1);
+    this.grassMaterial.setDiffuse(this.grassColor[0], this.grassColor[1], this.grassColor[2], 1);
+    this.grassMaterial.setSpecular(this.grassColor[0], this.grassColor[1], this.grassColor[2], 1);
+    this.grassMaterial.setShininess(10.0);
+    this.grassMaterial.loadTexture('images/grass.jpg');
+    this.grassMaterial.setTextureWrap('REPEAT', 'REPEAT');
+
     this.grassShader = new CGFshader(this.gl, "shaders/grass.vert", "shaders/grass.frag");
-    this.grassShader.setUniformsValues({ u_time: 0 });
 
     //Initialize scene objects
     this.axis = new CGFaxis(this);
@@ -241,7 +249,9 @@ export class MyScene extends CGFscene {
     }
 
     if (this.displayGrassMatrix) {
+      
       this.pushMatrix();
+      this.grassMaterial.apply();
       this.setActiveShader(this.grassShader);
       this.grassShader.setUniformsValues({
         u_time: performance.now() * 0.001
