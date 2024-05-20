@@ -1,17 +1,12 @@
 import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFshader, CGFtexture } from "../lib/CGF.js";
 import { MyPlane } from "./MyPlane.js";
-import { MyStem } from "./MyStem.js";
-import { MyFlower } from "./MyFlower.js";
-import { MySphere} from './MySphere.js';
 import { MyPanorama } from "./MyPanorama.js";
-import { MyRock } from "./MyRock.js";
 import { MyRockSet } from "./MyRockSet.js";
 import { MyBee } from "./MyBee.js";
-import { MyCylinder } from "./MyCylinder.js";
 import { MyGarden } from "./MyGarden.js";
 import { MyPollen } from "./MyPollen.js";
 import { MyHive } from "./MyHive.js";
-import { MyParallelepiped } from "./MyParallelepiped.js";
+import { MySphere } from "./MySphere.js";
 
 /**
  * MyScene
@@ -45,7 +40,7 @@ export class MyScene extends CGFscene {
 
     this.enableTextures(true);
 
-    this.texture = new CGFtexture(this, "images/terrain.jpg");
+    this.texture = new CGFtexture(this, "images/grass.jpg");
     this.appearance = new CGFappearance(this);
     this.appearance.setTexture(this.texture);
     this.appearance.setTextureWrap('REPEAT', 'REPEAT');
@@ -111,22 +106,16 @@ export class MyScene extends CGFscene {
     this.hiveEntranceTexture.setShininess(10.0);
     this.hiveEntranceTexture.loadTexture('images/hive.jpeg');
     this.hiveEntranceTexture.setTextureWrap('REPEAT', 'REPEAT');
-    
 
     //Initialize scene objects
     this.axis = new CGFaxis(this);
     this.plane = new MyPlane(this,30);
-    this.stem = new MyStem(this, 64, 32, 3, 0.5);
-    this.flower = new MyFlower(this);
-    this.sphere = new MySphere(this, 16, 8, 10, this.earthTexture, false);
     this.panorama = new MyPanorama(this, 16, 16, 200, this.panoramaTexture);
-    this.rock = new MyRock(this, 16, 8, 3, this.rockTexture);
+    this.sphere = new MySphere(this, 16, 8, 10, this.earthTexture, false);
     this.rockSet = new MyRockSet(this, 4, 3, this.rockTexture);
-    this.cylinder = new MyCylinder(this, 16,8,5, 2, this.earthTexture);
     this.bee = new MyBee(this, 5,10,5, Math.PI/ 4,[0,0,0], this.beeTexture, this.blackColor, this.wingTexture, this.blackColor, this.pollenTexture);
     this.garden = new MyGarden(this, 5, 5);
     this.hive = new MyHive(this, 20, 2, 20,16, 8, 5, 2, this.hiveTexture, this.hiveEntranceTexture, this.pollenTexture);
-    this.pollen = new MyPollen(this,0,2,0, 16, 8, 0.5, 0.5, 0.5, this.pollenTexture);
 
 
 
@@ -141,31 +130,20 @@ export class MyScene extends CGFscene {
         this.pollens.push(pollen);
       }
 
+
     }
 
     //Objects connected to MyInterface
     this.displayAxis = true;
 
-    this.displayPetal = false;
-    this.displayReceptacle = false;
-    this.displayStem = false;
-    this.displayFlower = false;
-
     this.displayPlane = false;
-    this.displaySphere = false;
     this.displayPanorama = false;
-    this.displayRock = false;
+    this.displayGarden = true;
+    this.displayPollen = false;
     this.displayRockSet = false;
-    this.displayBee = true;
-    this.displayCilinder = false;
-    this.displayGarden = false;
-    this.displayHive = true;
-
-    this.texture = new CGFtexture(this, "images/terrain.jpg");
-    this.appearance = new CGFappearance(this);
-    this.appearance.setTexture(this.texture);
-    this.appearance.setTextureWrap('REPEAT', 'REPEAT');
-    this.displayNormals = false;
+    this.displayBee = false;
+    this.displayHive = false;
+    this.displaySphere = false;
 
     this.speedFactor = 1;
     this.scaleFactor = 1;
@@ -211,7 +189,8 @@ export class MyScene extends CGFscene {
 
     // Draw axis
     if (this.displayAxis) this.axis.display();
-// ---- BEGIN Primitive drawing section    
+
+    // ---- BEGIN Primitive drawing section    
     
     if (this.displaySphere) this.sphere.display();
 
@@ -232,27 +211,14 @@ export class MyScene extends CGFscene {
       this.popMatrix();
     }
 
-    for (let pollen of this.pollens) {
-      pollen.display();
+    if (this.displayGarden) this.garden.display();
+
+    if (this.displayPollen) {
+      for (let pollen of this.pollens) {
+        pollen.display();
+      }
     }
-
-
-    if (this.displayPetal) {
-      this.petal.display();
-    }
-
-    if (this.displayReceptacle) {
-      this.receptacle.display();
-    }
-
-    if (this.displayStem) {
-      this.stem.display();
-    }
-
-    if (this.displayFlower) {
-      this.flower.display();
-    }
-
+  
 
     if (this.displayRock) {
       this.pushMatrix();
@@ -274,22 +240,17 @@ export class MyScene extends CGFscene {
       this.bee.display();
       this.popMatrix();
     }
-    
-    if (this.displayCilinder) {
-      this.cylinder.display();
-    }
+
     if (this.displayHive) {
       this.hive.display();
     }
+    
     if (this.displayGarden) {
       this.garden.display();
     }
+
     // ---- END Primitive drawing section
-    if (this.displayNormals)
-      this.rock.enableNormalViz();
-    else
-      this.rock.disableNormalViz();
-    }
+  }
 
     checkKeys() {
       var text="Keys pressed: ";
