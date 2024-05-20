@@ -1,5 +1,19 @@
 import { CGFobject } from '../lib/CGF.js';
 
+/**
+ * MyPollen
+ * @constructor
+ * @param scene - Reference to MyScene object
+ * @param x - X coordinate
+ * @param y - Y coordinate
+ * @param z - Z coordinate
+ * @param slices - Number of slices
+ * @param stacks - Number of stacks
+ * @param radius - Radius of the pollen
+ * @param scaleFactorTop - Scale factor for the top hemisphere
+ * @param scaleFactorBottom - Scale factor for the bottom hemisphere
+ * @param texture - Texture of the pollen
+ */
 export class MyPollen extends CGFobject {
     constructor(scene, x,y,z,slices, stacks, radius, scaleFactorTop = 1.5, scaleFactorBottom = 1, texture) {
         super(scene);
