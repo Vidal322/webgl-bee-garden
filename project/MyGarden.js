@@ -16,7 +16,7 @@ export class MyGarden extends CGFobject {
 		for (let i = 0; i < this.lines; i++) {
 			this.flowers.push([]);
 			for (let j = 0; j < this.columns; j++) {
-				let flower = new MyFlower(scene, 3);
+				let flower = new MyFlower(scene);
 				this.flowers[i].push(flower);
 			}
 		}

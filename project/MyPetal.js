@@ -7,9 +7,8 @@ import { MyTriangle } from './MyTriangle.js';
  * @param scene - Reference to MyScene object
  */
 export class MyPetal extends CGFobject {
-	constructor(scene, height, angle) {
+	constructor(scene, angle) {
 		super(scene);
-		this.height = height;
 		this.angle = angle;
 		this.triangle0 = new MyTriangle(scene);
 		this.triangle1 = new MyTriangle(scene);
