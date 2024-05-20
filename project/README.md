@@ -9,3 +9,14 @@ O objetivo deste trabalho prático foi a criação de um ambiente complexo, comp
 
 ## Notas
 Implementámos quase todas as funcionalidades pedidas, exceto a trajetória parabólica da abelha. Para a implementarmos seria necessário calcular o tempo de voo da abelha desde a sua posição até à colmeia, para parametrizar a trajetória e calcular a sua aceleração vertical, que atualizaria a velocidade a cada chamada recorrente à funcão `update`.
+
+Instruções para movimentar a abelha:
+- W: acelera a abelha para a frente
+- S: desacelera a abelha
+- A: roda a abelha para a esquerda
+- D: roda a abelha para a direita
+- F: desce a abelha
+- P: sobe a abelha
+
+Se encontrar uma flor, a abelha irá parar. Premindo a tecla P, a abelha irá agarrar no pólen e subir com ele.
+Para deixar o pólen na colmeia, basta premir a tecla O.
