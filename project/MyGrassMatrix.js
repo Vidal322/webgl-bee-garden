@@ -5,6 +5,7 @@ import { MyGrass } from './MyGrass.js';
  * MyGrassMatrix
  * @constructor
  * @param scene - Reference to MyScene object
+ * @param size - Size of the matrix, default is 20
  */
 export class MyGrassMatrix extends CGFobject {
 	constructor(scene, size = 20) {

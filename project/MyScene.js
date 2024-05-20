@@ -40,7 +40,7 @@ export class MyScene extends CGFscene {
 
     this.enableTextures(true);
 
-    this.texture = new CGFtexture(this, "images/grass.jpg");
+    this.texture = new CGFtexture(this, "images/terrain.jpg");
     this.appearance = new CGFappearance(this);
     this.appearance.setTexture(this.texture);
     this.appearance.setTextureWrap('REPEAT', 'REPEAT');
@@ -155,13 +155,13 @@ export class MyScene extends CGFscene {
     //Objects connected to MyInterface
     this.displayAxis = true;
 
-    this.displayPlane = false;
+    this.displayPlane = true;
     this.displayPanorama = false;
-    this.displayGarden = false;
-    this.displayPollen = false;
-    this.displayRockSet = false;
-    this.displayBee = false;
-    this.displayHive = false;
+    this.displayGarden = true;
+    this.displayPollen = true;
+    this.displayRockSet = true;
+    this.displayBee = true;
+    this.displayHive = true;
     this.displaySphere = false;
     this.displayGrassMatrix = true;
 
