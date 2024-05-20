@@ -1,4 +1,4 @@
-import { CGFobject, CGFappearance } from '../lib/CGF.js';
+import { CGFobject } from '../lib/CGF.js';
 import { MyCylinder } from './MyCylinder.js';
 
 /**
@@ -17,6 +17,7 @@ export class MyStem extends CGFobject {
         super(scene);
         this.slices = slices;
         this.stacks = stacks;
+        this.height = height;
 		this.cylinder = new MyCylinder(scene, slices, stacks, height, radius);
 	}
 

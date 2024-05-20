@@ -1,7 +1,5 @@
 import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFshader, CGFtexture } from "../lib/CGF.js";
 import { MyPlane } from "./MyPlane.js";
-import { MyPetal } from "./MyPetal.js";
-import { MyReceptacle } from "./MyReceptacle.js";
 import { MyStem } from "./MyStem.js";
 import { MyFlower } from "./MyFlower.js";
 import { MySphere} from './MySphere.js';
