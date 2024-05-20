@@ -146,7 +146,7 @@ export class MyBee extends CGFobject {
         var y = -0.4;
         var z = -0.4;
         this.scene.pushMatrix();
-        this.scene.translate(x, y, z);
+        this.scene.translate(x, y - this.pollen.radius, z);
         this.pollen.display();
         this.scene.popMatrix();
     }

@@ -111,19 +111,25 @@ export class MyScene extends CGFscene {
     this.axis = new CGFaxis(this);
     this.plane = new MyPlane(this,30);
     this.panorama = new MyPanorama(this, 16, 16, 200, this.panoramaTexture);
-    this.sphere = new MySphere(this, 16, 8, 10, this.earthTexture, false);
-    this.garden = new MyGarden(this, 5, 5);
+    this.rock = new MyRock(this, 16, 8, 3, this.rockTexture);
     this.rockSet = new MyRockSet(this, 4, 3, this.rockTexture);
-    this.bee = new MyBee(this, 5, 5,5, Math.PI/ 4,[0,0,0], this.beeTexture, this.blackColor, this.wingTexture, this.blackColor, this.pollenTexture);
-    this.hive = new MyHive(this, 10, 2, 10,16, 8, 5, 2, this.hiveTexture, this.hiveEntranceTexture, this.pollenTexture);
+    this.cylinder = new MyCylinder(this, 16,8,5, 2, this.earthTexture);
+    this.bee = new MyBee(this, 5,10,5, Math.PI/ 4,[0,0,0], this.beeTexture, this.blackColor, this.wingTexture, this.blackColor, this.pollenTexture);
+    this.garden = new MyGarden(this, 5, 5);
+    this.hive = new MyHive(this, 20, 2, 20,16, 8, 5, 2, this.hiveTexture, this.hiveEntranceTexture, this.pollenTexture);
     this.pollen = new MyPollen(this,0,2,0, 16, 8, 0.5, 0.5, 0.5, this.pollenTexture);
 
-    for (let i = 0; i < 10; i++) {
-      let x = i;
-      let y = 1;
-      let z = 0;
-      let pollen = new MyPollen(this, x, y, z, 16, 8, 0.5, 0.5, 0.5, this.pollenTexture);
-      this.pollens.push(pollen);
+    //initialize pollens
+    for (let i = 0; i <5; i++) {
+      for (let j = 0; j < 5; j++) {
+        var flower =  this.garden.flowers[i][j]
+        var x = i * 4;
+        var y = flower.flowerHeight;
+        var z = j * 4;
+        let pollen = new MyPollen(this, x, y, z, 16, 8, flower.receptacleRadius, 0.5, 0.5, this.pollenTexture);
+        this.pollens.push(pollen);
+      }
+
     }
 
     //Objects connected to MyInterface
@@ -237,7 +243,7 @@ export class MyScene extends CGFscene {
     if (this.displayHive) {
       this.hive.display();
     }
-
+    
     // ---- END Primitive drawing section
   }
 

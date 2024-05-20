@@ -81,6 +81,7 @@ export class MyPollen extends CGFobject {
         } 
         this.scene.pushMatrix();
         this.scene.translate(this.x, this.y, this.z);
+        this.scene.rotate(Math.PI/2, 0, 0, 1);
         super.display();
         this.scene.popMatrix();
     }

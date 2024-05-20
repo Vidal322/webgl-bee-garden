@@ -13,7 +13,6 @@ export class MyFlower extends CGFobject {
 
     constructor(scene) {
         super(scene);
-        
         // Radius of the flower, randomly generated between 1.5 and 3.5
         this.flowerRadius = (Math.random() * 4 + 3) / 2;
 
@@ -39,6 +38,8 @@ export class MyFlower extends CGFobject {
 
         // Radius of the receptacle, randomly generated between 0.5 and 1
         this.receptacleRadius = Math.random() * 0.5 + 0.5;
+        this.flowerHeight = 0;
+
         // Color of the receptacle, set to yellow
         this.receptacleColor = [1.0, 1.0, 0.0];
         // Array to store receptacle images
@@ -76,6 +77,7 @@ export class MyFlower extends CGFobject {
         for (let i = 0; i < this.nStems; i++) {
             // Height of the stem, randomly generated between 2 and 4
             const stemHeight = Math.random() * 2 + 2;
+            this.flowerHeight += stemHeight;
             // Radius of the stem, randomly generated between 0.05 and 0.15
             const stemRadius = Math.random() * 0.1 + 0.05;
             let stem = new MyStem(this.scene, 64, 32, stemHeight, stemRadius);
