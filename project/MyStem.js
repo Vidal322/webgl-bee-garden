@@ -17,6 +17,7 @@ export class MyStem extends CGFobject {
         super(scene);
         this.slices = slices;
         this.stacks = stacks;
+        this.height = height;
 		this.cylinder = new MyCylinder(scene, slices, stacks, height, radius);
 	}
 
