@@ -7,6 +7,7 @@ import { MyGarden } from "./MyGarden.js";
 import { MyPollen } from "./MyPollen.js";
 import { MyHive } from "./MyHive.js";
 import { MySphere } from "./MySphere.js";
+import { MyGrassMatrix } from "./MyGrassMatrix.js";
 
 /**
  * MyScene
@@ -17,7 +18,6 @@ export class MyScene extends CGFscene {
   constructor() {
     super();
     this.pollens = [];
-
   }
 
   init(application) {
@@ -107,6 +107,17 @@ export class MyScene extends CGFscene {
     this.hiveEntranceTexture.loadTexture('images/hive.jpeg');
     this.hiveEntranceTexture.setTextureWrap('REPEAT', 'REPEAT');
 
+    this.grassColor = [0.0, 1.0, 0.0];
+    this.grassMaterial = new CGFappearance(this);
+    this.grassMaterial.setAmbient(this.grassColor[0], this.grassColor[1], this.grassColor[2], 1);
+    this.grassMaterial.setDiffuse(this.grassColor[0], this.grassColor[1], this.grassColor[2], 1);
+    this.grassMaterial.setSpecular(this.grassColor[0], this.grassColor[1], this.grassColor[2], 1);
+    this.grassMaterial.setShininess(10.0);
+    this.grassMaterial.loadTexture('images/grass.jpg');
+    this.grassMaterial.setTextureWrap('REPEAT', 'REPEAT');
+
+    this.grassShader = new CGFshader(this.gl, "shaders/grass.vert", "shaders/grass.frag");
+
     this.rockTexture = new CGFappearance(this);
     this.rockTexture.setAmbient(0.8, 0.8, 0.8, 1);
     this.rockTexture.setDiffuse(0.9, 0.9, 0.9, 1);
@@ -115,15 +126,16 @@ export class MyScene extends CGFscene {
     this.rockTexture.loadTexture('images/rock.jpeg');
     this.rockTexture.setTextureWrap('REPEAT', 'REPEAT');
 
-
     //Initialize scene objects
     this.axis = new CGFaxis(this);
     this.plane = new MyPlane(this,30);
     this.panorama = new MyPanorama(this, 16, 16, 200, this.panoramaTexture);
     this.sphere = new MySphere(this, 16, 8, 10, this.earthTexture, false);
     this.rockSet = new MyRockSet(this, 4, 3, this.rockTexture);
-    this.bee = new MyBee(this, 5,10,5, Math.PI/ 4,[0,0,0], this.beeTexture, this.blackColor, this.wingTexture, this.blackColor, this.pollenTexture);
+    this.bee = new MyBee(this, 5,10,5, Math.PI/ 4,[0,0,0], this.beeTexture, this.blackColor, this.wingTexture, this.blackColor, this.   pollenTexture);
     this.garden = new MyGarden(this, 5, 5);
+    this.pollen = new MyPollen(this,0,2,0, 16, 8, 0.5, 0.5, 0.5, this.pollenTexture);
+    this.grassMatrix = new MyGrassMatrix(this);
     this.hive = new MyHive(this, 20, 4, 20,16, 8, 5, 2, this.hiveTexture, this.hiveEntranceTexture, this.pollenTexture);
 
     this.gravity = 5;
@@ -138,8 +150,6 @@ export class MyScene extends CGFscene {
         let pollen = new MyPollen(this, x, y, z, 16, 8, flower.receptacleRadius, 0.5, 0.5, this.pollenTexture);
         this.pollens.push(pollen);
       }
-
-
     }
 
     //Objects connected to MyInterface
@@ -147,12 +157,13 @@ export class MyScene extends CGFscene {
 
     this.displayPlane = false;
     this.displayPanorama = false;
-    this.displayGarden = true;
+    this.displayGarden = false;
     this.displayPollen = false;
     this.displayRockSet = false;
     this.displayBee = false;
     this.displayHive = false;
     this.displaySphere = false;
+    this.displayGrassMatrix = true;
 
     this.speedFactor = 1;
     this.scaleFactor = 1;
@@ -228,14 +239,6 @@ export class MyScene extends CGFscene {
         pollen.display();
       }
     }
-  
-
-    if (this.displayRock) {
-      this.pushMatrix();
-      this.translate(5, 0, -5);
-      this.rock.display();
-      this.popMatrix();
-    }
 
     if (this.displayRockSet) {
       this.pushMatrix(); 
@@ -258,6 +261,19 @@ export class MyScene extends CGFscene {
     
     if (this.displayGarden) {
       this.garden.display();
+    }
+
+    if (this.displayGrassMatrix) {
+      
+      this.pushMatrix();
+      this.grassMaterial.apply();
+      this.setActiveShader(this.grassShader);
+      this.grassShader.setUniformsValues({
+        u_time: performance.now() * 0.001
+    });
+      this.grassMatrix.display();
+      this.setActiveShader(this.defaultShader);
+      this.popMatrix();
     }
 
     // ---- END Primitive drawing section
