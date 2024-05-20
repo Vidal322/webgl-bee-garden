@@ -11,6 +11,9 @@ import { MyRockSet } from "./MyRockSet.js";
 import { MyBee } from "./MyBee.js";
 import { MyCylinder } from "./MyCylinder.js";
 import { MyGarden } from "./MyGarden.js";
+import { MyPollen } from "./MyPollen.js";
+import { MyHive } from "./MyHive.js";
+import { MyParallelepiped } from "./MyParallelepiped.js";
 
 /**
  * MyScene
@@ -20,6 +23,8 @@ export class MyScene extends CGFscene {
 
   constructor() {
     super();
+    this.pollens = [];
+
   }
 
   init(application) {
@@ -61,9 +66,7 @@ export class MyScene extends CGFscene {
     this.panoramaTexture.setSpecular(0.1, 0.1, 0.1, 1);
     this.panoramaTexture.setShininess(10.0);
     this.panoramaTexture.loadTexture('images/panorama.jpg');
-    this.panoramaTexture.setTextureWrap('REPEAT', 'REPEAT');
-
-    
+    this.panoramaTexture.setTextureWrap('REPEAT', 'REPEAT');  
 
     this.beeTexture = new CGFappearance(this);
     this.beeTexture.setAmbient(0.8, 0.8, 0.8, 1);
@@ -80,13 +83,38 @@ export class MyScene extends CGFscene {
     this.blackColor.setShininess(10.0);
   
     this.wingTexture = new CGFappearance(this);
-    this.wingTexture.setAmbient(0.8, 0.8, 0.8, 1);
-    this.wingTexture.setDiffuse(0.9, 0.9, 0.9, 1);
-    this.wingTexture.setSpecular(0.1, 0.1, 0.1, 1);
+    this.wingTexture.setAmbient(0.8, 0.8, 0.8, 0.3);
+    this.wingTexture.setDiffuse(0.9, 0.9, 0.9, 0.3);
+    this.wingTexture.setSpecular(0.1, 0.1, 0.1,0.3);
     this.wingTexture.setShininess(10.0);
     this.wingTexture.loadTexture('images/wing.jpg');
     this.wingTexture.setTextureWrap('REPEAT', 'REPEAT');
     
+    this.pollenTexture = new CGFappearance(this);
+    this.pollenTexture.setAmbient(0.8, 0.8, 0.8, 1);
+    this.pollenTexture.setDiffuse(0.9, 0.9, 0.9, 1);
+    this.pollenTexture.setSpecular(0.1, 0.1, 0.1, 1);
+    this.pollenTexture.setShininess(10.0);
+    this.pollenTexture.loadTexture('images/pollen.jpeg');
+    this.pollenTexture.setTextureWrap('REPEAT', 'REPEAT');
+
+    this.hiveTexture = new CGFappearance(this);
+    this.hiveTexture.setAmbient(0.8, 0.8, 0.8, 1);
+    this.hiveTexture.setDiffuse(0.9, 0.9, 0.9, 1);
+    this.hiveTexture.setSpecular(0.1, 0.1, 0.1, 1);
+    this.hiveTexture.setShininess(10.0);
+    this.hiveTexture.loadTexture('images/hive.jpeg');
+    this.hiveTexture.setTextureWrap('REPEAT', 'REPEAT');
+
+    this.hiveEntranceTexture = new CGFappearance(this);
+    this.hiveEntranceTexture.setAmbient(0.2, 0.2, 0.2, 1);
+    this.hiveEntranceTexture.setDiffuse(0.5,0.5,0.5, 1);
+    this.hiveEntranceTexture.setSpecular(0.1, 0.1, 0.1, 1);
+    this.hiveEntranceTexture.setShininess(10.0);
+    this.hiveEntranceTexture.loadTexture('images/hive.jpeg');
+    this.hiveEntranceTexture.setTextureWrap('REPEAT', 'REPEAT');
+    
+
     //Initialize scene objects
     this.axis = new CGFaxis(this);
     this.plane = new MyPlane(this,30);
@@ -96,10 +124,20 @@ export class MyScene extends CGFscene {
     this.panorama = new MyPanorama(this, 16, 16, 200, this.panoramaTexture);
     this.rock = new MyRock(this, 16, 8, 3, this.rockTexture);
     this.rockSet = new MyRockSet(this, 4, 3, this.rockTexture);
-    this.bee = new MyBee(this, this.beeTexture, this.blackColor);
-    this.cylinder = new MyCylinder(this, 16, 8, 5, 0.1, this.blackColor);
-    this.bee = new MyBee(this, 0, 2,5, Math.PI/ 4,[0,0,0], this.beeTexture, this.blackColor, this.wingTexture, this.blackColor);
+    this.cylinder = new MyCylinder(this, 16,8,5, 2, this.earthTexture);
+    this.bee = new MyBee(this, 5, 5,5, Math.PI/ 4,[0,0,0], this.beeTexture, this.blackColor, this.wingTexture, this.blackColor, this.pollenTexture);
     this.garden = new MyGarden(this, 5, 5);
+    this.hive = new MyHive(this, 10, 2, 10,16, 8, 5, 2, this.hiveTexture, this.hiveEntranceTexture, this.pollenTexture);
+    this.pollen = new MyPollen(this,0,2,0, 16, 8, 0.5, 0.5, 0.5, this.pollenTexture);
+
+
+    for (let i = 0; i < 10; i++) {
+      let x = i;
+      let y = 1;
+      let z = 0;
+      let pollen = new MyPollen(this, x, y, z, 16, 8, 0.5, 0.5, 0.5, this.pollenTexture);
+      this.pollens.push(pollen);
+    }
 
     //Objects connected to MyInterface
     this.displayAxis = true;
@@ -107,16 +145,17 @@ export class MyScene extends CGFscene {
     this.displayPetal = false;
     this.displayReceptacle = false;
     this.displayStem = false;
-    this.displayFlower = true;
+    this.displayFlower = false;
 
     this.displayPlane = false;
     this.displaySphere = false;
     this.displayPanorama = false;
     this.displayRock = false;
     this.displayRockSet = false;
-    this.displayBee = false;
+    this.displayBee = true;
     this.displayCilinder = false;
     this.displayGarden = false;
+    this.displayHive = true;
 
     this.texture = new CGFtexture(this, "images/terrain.jpg");
     this.appearance = new CGFappearance(this);
@@ -189,6 +228,11 @@ export class MyScene extends CGFscene {
       this.popMatrix();
     }
 
+    for (let pollen of this.pollens) {
+      pollen.display();
+    }
+
+
     if (this.displayPetal) {
       this.petal.display();
     }
@@ -222,20 +266,20 @@ export class MyScene extends CGFscene {
 
     if (this.displayBee) {
       this.pushMatrix();
-      this.translate(0, 0, 0);
       this.scale(this.scaleFactor, this.scaleFactor, this.scaleFactor);
       this.bee.display();
       this.popMatrix();
     }
-
+    
     if (this.displayCilinder) {
       this.cylinder.display();
     }
-
+    if (this.displayHive) {
+      this.hive.display();
+    }
     // if (this.displayGarden) {
     //   this.garden.display();
     // }
-
     // ---- END Primitive drawing section
     if (this.displayNormals)
       this.rock.enableNormalViz();
@@ -249,6 +293,7 @@ export class MyScene extends CGFscene {
       var keysPressed=false;
       // Check for key codes e.g. in https://keycode.info/
       if (this.gui.isKeyPressed("KeyW")) {
+        
           this.bee.accelerate(0.00000000000001 * this.speedFactor);
           text+=" W ";
           keysPressed=true;
@@ -271,6 +316,23 @@ export class MyScene extends CGFscene {
       if (this.gui.isKeyPressed("KeyR")) {
           this.bee.reset();
           text+=" R ";
+          keysPressed=true;
+      }
+      if (this.gui.isKeyPressed("KeyF")) {
+          this.bee.lower(-0.00000000000001 * this.speedFactor);
+          text+=" F ";
+          keysPressed=true;
+      }
+
+      if (this.gui.isKeyPressed("KeyP")) {
+          this.bee.raise(0.00000000000001 * this.speedFactor);
+          text+=" P ";
+          keysPressed=true;
+      }
+
+      if (this.gui.isKeyPressed("KeyO")) {
+          this.bee.return();
+          text+=" O ";
           keysPressed=true;
       }
 
