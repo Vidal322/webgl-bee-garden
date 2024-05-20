@@ -1,10 +1,10 @@
 import {CGFobject} from '../lib/CGF.js';
-import {CGFappearance} from '../lib/CGF.js';
 import { MyTriangle } from './MyTriangle.js';
 /**
  * MyPetal
  * @constructor
  * @param scene - Reference to MyScene object
+ * @param angle - Angle between the two triangles
  */
 export class MyPetal extends CGFobject {
 	constructor(scene, angle) {

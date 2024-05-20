@@ -3,6 +3,11 @@ import {CGFobject} from '../lib/CGF.js';
  * MySphere
  * @constructor
  * @param scene - Reference to MyScene object
+ * @param slices - Number of slices
+ * @param stacks - Number of stacks
+ * @param radius - Radius of the sphere
+ * @param texture - Texture of the sphere, default is null
+ * @param inverted - Boolean that determines if the sphere is inverted, default is false
  */
 export class MySphere extends CGFobject {
 
