@@ -24,6 +24,7 @@ export class MyStem extends CGFobject {
     display() {
         this.scene.pushMatrix();
 		this.scene.rotate(-Math.PI/2, 1, 0, 0);
+        this.scene.translate(0, 0, this.height / 2);
 		this.cylinder.display();
         this.scene.popMatrix();
     }
